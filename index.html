@@ -1,126 +1,56 @@
-<!DOCTYPE html>
-<html><head>
-<title>Helping Backbenchers</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
-<style>
-    body::before
-{content:"";
-position:fixed;
-top:50%;
-left:50%;
-transform:translate(-50%,-50%);
-width:500px;
-height:500px;
-background-image:url("logo.jpg");
-background-size:contain;
-background-repeat:no-repeat;
-background-position:center;
-opacity:0.08;
-z-index:0;
-pointer-events:none;}
-    .sidebar-header {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 25px;}
-.sidebar-logo {width: 60px;height: 60px;margin-right: 10px;}
-.sidebar-title {font-size: 22px;font-weight: bold;}
-    .sidebar-title {
-  background: linear-gradient(90deg, #4facfe, #00f2fe);
-  color: white;
-  padding: 12px;
-  border-radius: 6px;
-  text-align: center;
-  font-size: 22px;
-  font-weight: bold;
-  margin-bottom: 25px;}
-.sidebar-title {
-    font-size: 22px;
-    font-weight: bold;
-    text-align: center;
-    margin-bottom: 20px;
-    border-bottom: 2px solid #ddd;
-    padding-bottom: 10px;}
-h1, h2, h3 {font-family: 'Poppins', Arial, sans-serif;}
-.menu-button {position: fixed;
-    top: 15px;
-    left: 15px;
-    font-size: 28px;
-    cursor: pointer;
-    z-index: 1001;}
-.side-menu {position: fixed;
-    top: 0;
-    left: -250px;
-    width: 250px;
-    height: 100%;
-    background: white;
-    padding: 60px 20px;
-    box-sizing: border-box;
-    transition: 0.3s;
-    z-index: 1000;}
-  .side-menu a {display: block;margin: 20px 0;font-size: 20px;text-decoration: none;color: black;}
-body {font-family: Arial;margin: 15px;background: #f4f6f8;}
-.about{font-size:18px;}
-.ending{font-size:20px;}
-.watermark{position:fixed;top:8px;right:10px;font-size:12px;opacity:0.6;}
-@media(max-width:600px){
-body{margin:10px;padding-top:30px;}
-h1{font-size:26px;margin-top:10px;margin-bottom:15px;}
-h2{font-size:22px;}
-p{font-size:16px;}
-.about{font-size:17px;}
-.ending{font-size:18px;}
-.watermark{font-size:10px;}
-body::before {width:250px;
-height:250px;}}
-</style>
-</head><body>
-<div class="menu-button" onclick="openMenu()">☰</div>
-<div class="side-menu" id="sideMenu">
-    <div class="sidebar-header">
-        <img src="logo.jpg" alt="Logo" class="sidebar-logo">
-    </div>
-    <a href="reviews.html">⭐ Reviews</a>
-    <a href="credits.html">👤 Credits</a>
-    <a href="tests-home.html">📝 Tests</a>
-    <a href="game.html">🎮 Backbench Runner</a>
-</div>
-<p class="watermark">Made by Tushar</p>
-<h1 align="center">HELPING BACKBENCHERS</h1>
-<hr>
-<h2 align="center">Welcome to Helping Backbenchers!</h2>
-<p align="center">This website was made to study quickly and just from your device.</p>
-<p align="center">Most of the unwanted stuff has been removed and mostly only the important parts are left.</p>
-<h2>📚Chapters</h2>
-<h3>Computer🖥️</h3>
-<p>Click on a chapter below to start learning:</p>
-<ul>
-<li><a href="chapter1.html">Chapter 1 - Popular E-Services</a></li>
-<li><a href="chapter9.html">Chapter 9 - Iterative Statements in Python</a></li>
-<li><a href="chapter6.html">Chapter 6 - The Data Science Squad</a></li>
-<!-- Add more chapters here later -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Simple student-made notes, revision tests and games to make studying easier.">
+<title>Helping Backbenchers | Study smarter, simply</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="home-shell">
+<header class="home-top">
+<a class="brand" href="index.html"><img src="logo.jpg" alt="Helping Backbenchers logo"><span>Helping Backbenchers</span></a>
+<nav class="top-links" aria-label="Main navigation">
+<a href="tests-home.html">📝 Tests</a><a href="game.html">🎮 Game</a><a href="reviews.html">⭐ Reviews</a><a href="credits.html">Credits</a>
+</nav>
+</header>
+<section class="hero">
+<div class="eyebrow">Made by students, for students</div>
+<h1>Study smarter.<br>Keep it simple.</h1>
+<p>Short notes, quick revision and a little fun — everything you need to make studying feel less overwhelming.</p>
+<a class="hero-cta" href="#chapters">Explore chapters&nbsp; →</a>
+</section>
+<section class="home-section" id="chapters">
+<div class="section-heading"><h2>📚 Your chapters</h2><p>Pick a subject and get started.</p></div>
+<div class="subject-grid">
+<article class="subject-card">
+<h3>💻 Computer</h3><p class="subject-note">Quick, student-friendly computer notes.</p>
+<ul class="chapter-list">
+<li><a href="chapter1.html">Chapter 1 · Popular E-Services</a></li>
+<li><a href="chapter9.html">Chapter 9 · Iterative Statements in Python</a></li>
+<li><a href="chapter6.html">Chapter 6 · The Data Science Squad</a></li>
 </ul>
-<h3>Science🧬</h3>
-<ul>
-<li><a href="schapter5.html">Chapter5-Exploring Forces</a></li>
-<li>Coming soon🔜</li>
+</article>
+<article class="subject-card">
+<h3>🧬 Science</h3><p class="subject-note">Understand the ideas without the extra fluff.</p>
+<ul class="chapter-list">
+<li><a href="schapter5.html">Chapter 5 · Exploring Forces</a></li>
+<li><span style="display:block;padding:12px 13px;color:#718096">More chapters coming soon 🔜</span></li>
 </ul>
-<div class="about">
-<h2>About This Website</h2>
-<p>This website was made to help students who start studying just a few days before exams.</p>
-<p>Just know I'm not the best student either but i tried my best.</p>
+</article>
 </div>
-<hr>
-<p align="center" class="ending"><b>Made by a student, for students ❤️</b></p>
-<script>
-function openMenu() {
-    var menu = document.getElementById("sideMenu");
-
-    if (menu.style.left === "0px") {
-        menu.style.left = "-250px";} 
-    else {menu.style.left = "0px";}}
-</script>
-</body></html>
-
-
+</section>
+<section class="home-section">
+<div class="section-heading"><h2>More ways to learn</h2><p>Take a break from just reading.</p></div>
+<div class="feature-grid">
+<a class="feature-card" href="tests-home.html"><div class="feature-icon">📝</div><h3>Test yourself</h3><p>Try a practice test and check what you remember.</p></a>
+<a class="feature-card" href="game.html"><div class="feature-icon">🎮</div><h3>Backbench Runner</h3><p>Take a quick gaming break with the site’s mini-game.</p></a>
+<a class="feature-card" href="reviews.html"><div class="feature-icon">💬</div><h3>Share feedback</h3><p>Tell us what works and what we can improve.</p></a>
+</div>
+</section>
+<section class="about-panel"><h2>Why this website?</h2><p>Helping Backbenchers was made for students who sometimes start studying just a few days before exams. The goal is simple: keep the important stuff easy to find, easy to understand and easy to revise. No judgement — just a little help when you need it.</p></section>
+<footer class="home-footer"><span>Made by a student, for students ❤️</span><span>Made by Tushar · Grammar & refinement: Devanshi</span></footer>
+</main>
+</body>
+</html>
