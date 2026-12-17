@@ -1,270 +1,492 @@
-<!DOCTYPE>
-<html><head>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
-<title>TEST</title>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Computer Test | Helping Backbenchers</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-  .back {
-display:inline-block;
-margin:20px;
-padding:10px 18px;
-background:black;
-color:white;
-text-decoration:none;
-border-radius:8px;}
-  .back {
-display:inline-block;
-margin:20px;
-padding:10px 18px;
-background:black;
-color:white;
-text-decoration:none;
-border-radius:8px;}
-  .container b
-  {font-size:24px;}
-  @media(max-width:600px) 
-  {.container 
-  {width: 95%;
-  padding: 15px;}
-  .question 
-  {font-size: 22px;}}
-  .container 
-  {width: 90%;
-  max-width: 1000px;
-  margin: auto;
-  background: white;
-  padding: 20px;
-  border-radius: 10px;
-  box-sizing: border-box;}
-  p {width: 100%; line-height: 1.6;}
-  h1{text-align: center;}
-  .container 
-  {width: 90%;
-  max-width: 1000px;
-  margin: auto;
-  background: white;
-  padding: 20px;
-  border-radius: 10px;
-  box-sizing: border-box;}
-  .watermark {
-      position: fixed;
-      bottom: 10px;
-      right: 15px;
-      font-size: 14px;
-      opacity: 0.5;
-      width: auto;}
-  body {font-family: Arial, sans-serif;margin: 10px;background: #f4f6f8;}
-  body::before 
-      {content: "HELPING BACKBENCHERS";
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) rotate(-30deg);
-      font-size: 60px;
-      font-weight: bold;
-      opacity: 0.08;
-      z-index: 0;
-      pointer-events: none;}
+:root {
+    --bg: #071426;
+    --card: #10243d;
+    --card-light: #172f4d;
+    --blue: #579cff;
+    --cyan: #62d5e8;
+    --text: #edf5ff;
+    --muted: #9aafc8;
+    --border: #29415f;
+}
 
-  @media (max-width: 600px) {
-      h1 {font-size: 28px;}
-      h2 {font-size: 22px;}
-      p {font-size: 16px;}
-      .watermark {font-size: 10px;}
-      .container {width: 95%;
-      padding: 15px;}}
-  .question 
-  {font-size: 18px;
-  margin-bottom: 25px;}
-  .question > b 
-  {font-size: 20px;}
-  h1, h2, h3, h4, h5 
-  {font-family: 'Poppins', Arial, sans-serif;}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px 15px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Poppins', sans-serif;
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+}
+
+.header {
+    background: linear-gradient(135deg, #12345a, #10243d);
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    margin-bottom: 22px;
+}
+
+.tag {
+    color: var(--cyan);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: 30px;
+    margin: 8px 0;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0;
+}
+
+.progress-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    position: sticky;
+    top: 10px;
+    z-index: 5;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+#progressText {
+    color: var(--cyan);
+    font-weight: 600;
+}
+
+.progress-track {
+    width: 100%;
+    height: 9px;
+    background: #263c56;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--blue), var(--cyan));
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+.question {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 23px;
+    border-radius: 15px;
+    margin-bottom: 17px;
+    transition: border-color 0.2s;
+}
+
+.question.answered {
+    border-color: #477db3;
+}
+
+.question-title {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.number {
+    background: #1d4772;
+    color: var(--cyan);
+    min-width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.option {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    background: var(--card-light);
+    border: 1px solid transparent;
+    border-radius: 9px;
+    padding: 12px;
+    margin-top: 9px;
+    cursor: pointer;
+    font-size: 13px;
+    color: #d6e4f5;
+    line-height: 1.6;
+    transition: 0.2s;
+}
+
+.option:hover {
+    border-color: var(--blue);
+    background: #1b3859;
+}
+
+.option:has(input:checked) {
+    border-color: var(--blue);
+    background: #1b4167;
+    color: white;
+}
+
+.option input {
+    accent-color: var(--blue);
+    margin-top: 4px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+button {
+    border: none;
+    padding: 13px 22px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.submit {
+    background: var(--blue);
+    color: #071426;
+    flex: 1;
+}
+
+.reset {
+    background: var(--card-light);
+    color: white;
+    border: 1px solid var(--border);
+}
+
+button:hover {
+    filter: brightness(1.12);
+}
+
+#result {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--blue);
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+#result h2 {
+    margin: 0 0 8px;
+    color: var(--cyan);
+}
+
+#score {
+    font-size: 35px;
+    font-weight: 800;
+}
+
+.back {
+    display: inline-block;
+    color: var(--cyan);
+    text-decoration: none;
+    margin: 15px 0 30px;
+    font-size: 14px;
+}
+
+.watermark {
+    position: fixed;
+    bottom: 10px;
+    right: 15px;
+    opacity: 0.35;
+    font-size: 10px;
+    pointer-events: none;
+}
+
+@media(max-width: 600px) {
+    body {
+        padding: 15px 12px;
+    }
+
+    .header {
+        padding: 22px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .question {
+        padding: 17px;
+    }
+
+    .question-title {
+        font-size: 14px;
+    }
+
+    .option {
+        font-size: 12px;
+    }
+
+    .progress-card {
+        top: 5px;
+    }
+}
 </style>
- <link rel="stylesheet" href="styles.css">
-</head><body>
-  <div class="container">
-  <h1>COMPUTER TEST</h1>
+</head>
 
-  <div class="question">
-      <b>Q1. Which of the following is NOT an e-learning portal?</b><br>
-      <label><input type="radio" name="q1" value="a"> SWAYAM</label><br>
-      <label><input type="radio" name="q1" value="b"> DIKSHA</label><br>
-      <label><input type="radio" name="q1" value="c"> Udemy</label><br>
-      <label><input type="radio" name="q1" value="d"> Blinkit</label>
-  </div>
+<body>
 
-  <div class="question">
-      <b>Q2. Which type of E-Banking uses the bank's website to provide services?</b><br>
-      <label><input type="radio" name="q2" value="a"> Mobile Banking</label><br>
-      <label><input type="radio" name="q2" value="b"> Phone Banking</label><br>
-      <label><input type="radio" name="q2" value="c"> Internet Banking</label><br>
-      <label><input type="radio" name="q2" value="d"> ATM Banking</label>
-  </div>
+<div class="container">
 
-  <div class="question">
-      <b>Q3. Which of the following is an advantage of E-Shopping?</b><br>
-      <label><input type="radio" name="q3" value="a"> Home delivery</label><br>
-      <label><input type="radio" name="q3" value="b"> Online fraud</label><br>
-      <label><input type="radio" name="q3" value="c"> Transportation cost</label><br>
-      <label><input type="radio" name="q3" value="d"> Lack of personal touch</label>
-  </div>
+    <header class="header">
+        <div class="tag">HELPING BACKBENCHERS / ASSESSMENT</div>
+        <h1>Computer Test</h1>
+        <p class="subtitle">
+            Test your knowledge of E-Services, HTML and Python.
+        </p>
+    </header>
 
-  <div class="question">
-      <b>Q4. A student wants to attend online classes and learn at their own pace. Which combination is MOST appropriate?</b><br>
-      <label><input type="radio" name="q4" value="a"> E-Banking — Quick Transactions</label><br>
-      <label><input type="radio" name="q4" value="b"> E-Learning — Self-Paced Learning</label><br>
-      <label><input type="radio" name="q4" value="c"> E-Shopping — Easy Exchange Policies</label><br>
-      <label><input type="radio" name="q4" value="d"> E-Reservation — Instant Service</label>
-  </div>
+    <section class="progress-card">
+        <div class="progress-info">
+            <span>YOUR PROGRESS</span>
+            <span id="progressText">0 / 20 answered</span>
+        </div>
 
-  <div class="question">
-      <b>Q5. Which HTML element is used to display another webpage within a webpage?</b><br>
-      <label><input type="radio" name="q5" value="a"> &lt;frame&gt;</label><br>
-      <label><input type="radio" name="q5" value="b"> &lt;iframe&gt;</label><br>
-      <label><input type="radio" name="q5" value="c"> &lt;web&gt;</label><br>
-      <label><input type="radio" name="q5" value="d"> &lt;page&gt;</label>
-  </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
 
-  <div class="question">
-      <b>Q6. Which of the following is a feature of ATM Banking?</b><br>
-      <label><input type="radio" name="q6" value="a"> Attending online classes</label><br>
-      <label><input type="radio" name="q6" value="b"> Using a 4-digit PIN</label><br>
-      <label><input type="radio" name="q6" value="c"> Posting job advertisements</label><br>
-      <label><input type="radio" name="q6" value="d"> Watching online lectures</label>
-  </div>
+        <div class="progress-info" style="margin:12px 0 0">
+            <span style="color:var(--muted)">Completion</span>
+            <span id="percentage">0%</span>
+        </div>
+    </section>
 
-  <div class="question">
-      <b>Q7. Which E-Banking method mainly uses telephone calls to provide account information and customer support?</b><br>
-      <label><input type="radio" name="q7" value="a"> Internet Banking</label><br>
-      <label><input type="radio" name="q7" value="b"> Mobile Banking</label><br>
-      <label><input type="radio" name="q7" value="c"> Phone Banking</label><br>
-      <label><input type="radio" name="q7" value="d"> ATM Banking</label>
-  </div>
+    <form id="testForm">
 
-  <div class="question">
-      <b>Q8. Which of the following is a disadvantage of E-Learning?</b><br>
-      <label><input type="radio" name="q8" value="a"> Flexible learning</label><br>
-      <label><input type="radio" name="q8" value="b"> Self-paced learning</label><br>
-      <label><input type="radio" name="q8" value="c"> Lack of interaction between teachers and students</label><br>
-      <label><input type="radio" name="q8" value="d"> Easy updating of study material</label>
-  </div>
+        <div id="questions"></div>
 
-  <div class="question">
-      <b>Q9. Which of the following correctly matches the E-Service with its example?</b><br>
-      <label><input type="radio" name="q9" value="a"> E-Shopping — Flipkart</label><br>
-      <label><input type="radio" name="q9" value="b"> E-Learning — ATM</label><br>
-      <label><input type="radio" name="q9" value="c"> E-Banking — Udemy</label><br>
-      <label><input type="radio" name="q9" value="d"> E-Reservation — Moodle</label>
-  </div>
+        <div class="buttons">
+            <button type="submit" class="submit">Submit Test →</button>
+            <button type="button" class="reset" onclick="resetTest()">Retake</button>
+        </div>
 
-  <div class="question">
-      <b>Q10. Assertion (A): E-Banking allows users to perform transactions conveniently.<br>
-      Reason (R): E-Banking services can be used 24/7.</b><br><br>
-      <label><input type="radio" name="q10" value="a"> Both A and R are true, and R correctly explains A.</label><br>
-      <label><input type="radio" name="q10" value="b"> Both A and R are true, but R does not explain A.</label><br>
-      <label><input type="radio" name="q10" value="c"> A is true, but R is false.</label><br>
-      <label><input type="radio" name="q10" value="d"> A is false, but R is true.</label>
-  </div>
+    </form>
 
-  <div class="question">
-      <b>Q11. Which Python operator checks whether a value is present in a sequence?</b><br>
-      <label><input type="radio" name="q11" value="a"> **</label><br>
-      <label><input type="radio" name="q11" value="b"> in</label><br>
-      <label><input type="radio" name="q11" value="c"> %</label><br>
-      <label><input type="radio" name="q11" value="d"> +=</label>
-  </div>
+    <section id="result">
+        <h2>Test Completed!</h2>
+        <div id="score"></div>
+        <p id="message" class="subtitle"></p>
+        <button class="submit" onclick="resetTest()">Try Again</button>
+    </section>
 
-  <div class="question">
-      <b>Q12. What does the not in operator check?</b><br>
-      <label><input type="radio" name="q12" value="a"> Whether a value is absent from a sequence</label><br>
-      <label><input type="radio" name="q12" value="b"> Whether two values are equal</label><br>
-      <label><input type="radio" name="q12" value="c"> Whether a number is multiplied</label><br>
-      <label><input type="radio" name="q12" value="d"> Whether a loop has ended</label>
-  </div>
-
-  <div class="question">
-      <b>Q13. Which operator gives the remainder after division?</b><br>
-      <label><input type="radio" name="q13" value="a"> //</label><br>
-      <label><input type="radio" name="q13" value="b"> %</label><br>
-      <label><input type="radio" name="q13" value="c"> **</label><br>
-      <label><input type="radio" name="q13" value="d"> +=</label>
-  </div>
-
-  <div class="question">
-      <b>Q14. What is the purpose of range() in a Python for loop?</b><br>
-      <label><input type="radio" name="q14" value="a"> To generate a sequence of numbers</label><br>
-      <label><input type="radio" name="q14" value="b"> To store a string permanently</label><br>
-      <label><input type="radio" name="q14" value="c"> To compare two conditions</label><br>
-      <label><input type="radio" name="q14" value="d"> To stop Python</label>
-  </div>
-
-  <div class="question">
-      <b>Q15. What will be the value of x after this code?<br>
-      x = 10<br>
-      x += 5</b><br>
-      <label><input type="radio" name="q15" value="a"> 5</label><br>
-      <label><input type="radio" name="q15" value="b"> 10</label><br>
-      <label><input type="radio" name="q15" value="c"> 15</label><br>
-      <label><input type="radio" name="q15" value="d"> 50</label>
-  </div>
-
-  <div class="question">
-      <b>Q16. Assertion (A): The logical AND operator gives True only when both conditions are True.<br>
-      Reason (R): The logical OR operator gives True when at least one condition is True.</b><br><br>
-      <label><input type="radio" name="q16" value="a"> Both A and R are true, and R correctly explains A.</label><br>
-      <label><input type="radio" name="q16" value="b"> Both A and R are true, but R does not explain A.</label><br>
-      <label><input type="radio" name="q16" value="c"> A is true, but R is false.</label><br>
-      <label><input type="radio" name="q16" value="d"> A is false, but R is true.</label>
-  </div>
-
-  <div class="question">
-      <b>Q17. Which statement correctly describes a while loop?</b><br>
-      <label><input type="radio" name="q17" value="a"> It repeats only a fixed number of times.</label><br>
-      <label><input type="radio" name="q17" value="b"> It repeats as long as its condition remains true.</label><br>
-      <label><input type="radio" name="q17" value="c"> It can never use a condition.</label><br>
-      <label><input type="radio" name="q17" value="d"> It is used only for strings.</label>
-  </div>
-
-  <div class="question">
-      <b>Q18. Which statement correctly compares for and while loops?</b><br>
-      <label><input type="radio" name="q18" value="a"> A for loop commonly iterates over a sequence, while a while loop runs based on a condition.</label><br>
-      <label><input type="radio" name="q18" value="b"> A while loop is used only with numbers.</label><br>
-      <label><input type="radio" name="q18" value="c"> A for loop cannot repeat statements.</label><br>
-      <label><input type="radio" name="q18" value="d"> Both loops can only execute once.</label>
-  </div>
-
-  <div class="question">
-      <b>Q19. Which HTML code correctly creates an internal link to chapter9.html?</b><br>
-      <label><input type="radio" name="q19" value="a"> &lt;a&gt;chapter9.html&lt;/a&gt;</label><br>
-      <label><input type="radio" name="q19" value="b"> &lt;a href="chapter9.html"&gt;Chapter 9&lt;/a&gt;</label><br>
-      <label><input type="radio" name="q19" value="c"> &lt;link="chapter9.html"&gt;Chapter 9&lt;/link&gt;</label><br>
-      <label><input type="radio" name="q19" value="d"> &lt;href&gt;chapter9.html&lt;/href&gt;</label>
-  </div>
-
-  <div class="question">
-      <b>Q20. Which Python code correctly repeats a statement 5 times?</b><br>
-      <label><input type="radio" name="q20" value="a"> for i in range(5):</label><br>
-      <label><input type="radio" name="q20" value="b"> for i in range(1):</label><br>
-      <label><input type="radio" name="q20" value="c"> while i = 5:</label><br>
-      <label><input type="radio" name="q20" value="d"> range for i(5):</label>
-  </div>
-<button onclick="checkAnswers()">Submit Test</button>
-<p id="result"></p>
     <a class="back" href="index.html">← Back to Home</a>
-  </div>
+
+</div>
+
+<div class="watermark">Made by Tushar</div>
+
 <script>
-function checkAnswers() {
-    var answers = {
-        q1:"d", q2:"c", q3:"a", q4:"b", q5:"b",
-        q6:"b", q7:"c", q8:"c", q9:"a", q10:"a",
-        q11:"b", q12:"a", q13:"b", q14:"a", q15:"c",
-        q16:"b", q17:"b", q18:"a", q19:"b", q20:"a"};
-    var score = 0;
-    for (var q in answers) {
-        var selected = document.querySelector('input[name="' + q + '"]:checked');
-        if (selected && selected.value === answers[q]) {
-            score++;}}
-    document.getElementById("result").innerHTML =
-        "Your Score: " + score + "/20";}
+const questions = [
+["Which of the following is NOT an e-learning portal?",
+["SWAYAM","DIKSHA","Udemy","Blinkit"],"d"],
+
+["Which type of E-Banking uses the bank's website to provide services?",
+["Mobile Banking","Phone Banking","Internet Banking","ATM Banking"],"c"],
+
+["Which of the following is an advantage of E-Shopping?",
+["Home delivery","Online fraud","Transportation cost","Lack of personal touch"],"a"],
+
+["A student wants to attend online classes and learn at their own pace. Which combination is MOST appropriate?",
+["E-Banking — Quick Transactions","E-Learning — Self-Paced Learning","E-Shopping — Easy Exchange Policies","E-Reservation — Instant Service"],"b"],
+
+["Which HTML element is used to display another webpage within a webpage?",
+["<frame>","<iframe>","<web>","<page>"],"b"],
+
+["Which of the following is a feature of ATM Banking?",
+["Attending online classes","Using a 4-digit PIN","Posting job advertisements","Watching online lectures"],"b"],
+
+["Which E-Banking method mainly uses telephone calls to provide account information and customer support?",
+["Internet Banking","Mobile Banking","Phone Banking","ATM Banking"],"c"],
+
+["Which of the following is a disadvantage of E-Learning?",
+["Flexible learning","Self-paced learning","Lack of interaction between teachers and students","Easy updating of study material"],"c"],
+
+["Which of the following correctly matches the E-Service with its example?",
+["E-Shopping — Flipkart","E-Learning — ATM","E-Banking — Udemy","E-Reservation — Moodle"],"a"],
+
+["Assertion (A): E-Banking allows users to perform transactions conveniently. Reason (R): E-Banking services can be used 24/7.",
+["Both A and R are true, and R correctly explains A.","Both A and R are true, but R does not explain A.","A is true, but R is false.","A is false, but R is true."],"a"],
+
+["Which Python operator checks whether a value is present in a sequence?",
+["**","in","%","+="],"b"],
+
+["What does the not in operator check?",
+["Whether a value is absent from a sequence","Whether two values are equal","Whether a number is multiplied","Whether a loop has ended"],"a"],
+
+["Which operator gives the remainder after division?",
+["//","%","**","+="],"b"],
+
+["What is the purpose of range() in a Python for loop?",
+["To generate a sequence of numbers","To store a string permanently","To compare two conditions","To stop Python"],"a"],
+
+["What will be the value of x after this code? x = 10; x += 5",
+["5","10","15","50"],"c"],
+
+["Assertion (A): The logical AND operator gives True only when both conditions are True. Reason (R): The logical OR operator gives True when at least one condition is True.",
+["Both A and R are true, and R correctly explains A.","Both A and R are true, but R does not explain A.","A is true, but R is false.","A is false, but R is true."],"b"],
+
+["Which statement correctly describes a while loop?",
+["It repeats only a fixed number of times.","It repeats as long as its condition remains true.","It can never use a condition.","It is used only for strings."],"b"],
+
+["Which statement correctly compares for and while loops?",
+["A for loop commonly iterates over a sequence, while a while loop runs based on a condition.","A while loop is used only with numbers.","A for loop cannot repeat statements.","Both loops can only execute once."],"a"],
+
+["Which HTML code correctly creates an internal link to chapter9.html?",
+["<a>chapter9.html</a>","<a href=\"chapter9.html\">Chapter 9</a>","<link=\"chapter9.html\">Chapter 9</link>","<href>chapter9.html</href>"],"b"],
+
+["Which Python code correctly repeats a statement 5 times?",
+["for i in range(5):","for i in range(1):","while i = 5:","range for i(5):"],"a"]
+];
+
+const letters = ["a","b","c","d"];
+const questionArea = document.getElementById("questions");
+
+function renderQuestions() {
+    questionArea.innerHTML = questions.map((q,i) => `
+        <section class="question" id="question${i}">
+            <div class="question-title">
+                <span class="number">${i+1}</span>
+                <span>${q[0]}</span>
+            </div>
+
+            ${q[1].map((option,j) => `
+                <label class="option">
+                    <input type="radio" name="q${i+1}" value="${letters[j]}">
+                    <span>${option.replaceAll("<","&lt;").replaceAll(">","&gt;")}</span>
+                </label>
+            `).join("")}
+        </section>
+    `).join("");
+}
+
+function updateProgress() {
+    const answered = questions.filter((q,i) =>
+        document.querySelector(`input[name="q${i+1}"]:checked`)
+    ).length;
+
+    const percent = Math.round((answered / questions.length) * 100);
+
+    document.getElementById("progressBar").style.width = percent + "%";
+    document.getElementById("progressText").textContent =
+        `${answered} / ${questions.length} answered`;
+    document.getElementById("percentage").textContent = percent + "%";
+
+    questions.forEach((q,i) => {
+        const selected = document.querySelector(`input[name="q${i+1}"]:checked`);
+        document.getElementById(`question${i}`).classList.toggle("answered", !!selected);
+    });
+}
+
+questionArea.addEventListener("change", updateProgress);
+
+document.getElementById("testForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const answered = questions.filter((q,i) =>
+        document.querySelector(`input[name="q${i+1}"]:checked`)
+    ).length;
+
+    if (answered < questions.length) {
+        alert(`You still have ${questions.length - answered} unanswered questions!`);
+        const firstUnanswered = questions.findIndex((q,i) =>
+            !document.querySelector(`input[name="q${i+1}"]:checked`)
+        );
+        document.getElementById(`question${firstUnanswered}`).scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+        return;
+    }
+
+    let score = 0;
+
+    questions.forEach((q,i) => {
+        const selected = document.querySelector(`input[name="q${i+1}"]:checked`);
+        if (selected && selected.value === q[2]) score++;
+    });
+
+    document.getElementById("score").textContent = `${score} / 20`;
+
+    const message = score >= 18 ? "Excellent work! You nailed it." :
+                    score >= 15 ? "Great job! Keep it up." :
+                    score >= 10 ? "Good effort! A little more revision will help." :
+                    "Keep practising. You can improve!";
+
+    document.getElementById("message").textContent = message;
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("result").scrollIntoView({
+        behavior: "smooth"
+    });
+});
+
+function resetTest() {
+    document.getElementById("testForm").reset();
+    document.getElementById("result").style.display = "none";
+    updateProgress();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+renderQuestions();
+updateProgress();
 </script>
-<script src="site.js"></script></body></html>
+
+<script src="site.js"></script>
+
+</body>
+</html>
+
