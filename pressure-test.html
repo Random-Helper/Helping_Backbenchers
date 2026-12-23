@@ -1,0 +1,630 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thunderstorm Test | Helping Backbenchers</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: 'Poppins', sans-serif;
+    background: #081426;
+    color: #eaf2ff;
+}
+
+.container {
+    max-width: 750px;
+    margin: 25px auto;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    color: #7db8ff;
+    margin-bottom: 5px;
+}
+
+.header p {
+    color: #9db1ca;
+    font-size: 14px;
+}
+
+.test-box {
+    background: #10243d;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #244466;
+}
+
+.progress-text {
+    color: #9db1ca;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.progress {
+    height: 7px;
+    background: #263d58;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 5%;
+    background: #4b9cff;
+    transition: 0.3s;
+}
+
+.question {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.option {
+    display: block;
+    padding: 13px;
+    margin: 12px 0;
+    background: #172e4a;
+    border: 1px solid #315171;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: 0.2s;
+    font-size: 14px;
+}
+
+.option:hover {
+    background: #203e60;
+}
+
+.option input {
+    margin-right: 10px;
+    accent-color: #55a5ff;
+}
+
+.option:has(input:checked) {
+    border-color: #65adff;
+    background: #21466c;
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+button, .back {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.next {
+    background: #3989e8;
+    color: white;
+}
+
+.previous {
+    background: #263f5c;
+    color: white;
+}
+
+.submit {
+    background: #24a477;
+    color: white;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+#result {
+    display: none;
+    background: #10243d;
+    border: 1px solid #244466;
+    border-radius: 15px;
+    padding: 25px;
+    margin-top: 20px;
+}
+
+.score {
+    font-size: 35px;
+    color: #7db8ff;
+    font-weight: 700;
+    text-align: center;
+}
+
+.review {
+    margin-top: 20px;
+    padding: 15px;
+    background: #172e4a;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.correct {
+    color: #65dfa7;
+}
+
+.wrong {
+    color: #ff8585;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 22px;
+    background: #1e4167;
+    color: white;
+}
+
+.back:hover {
+    background: #2a5887;
+}
+
+@media(max-width: 500px) {
+    body {
+        padding: 12px;
+    }
+
+    .test-box {
+        padding: 18px;
+    }
+
+    .question {
+        font-size: 16px;
+    }
+
+    .buttons {
+        flex-wrap: wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>⚡ Thunderstorm Test</h1>
+        <p>Helping Backbenchers | Science</p>
+        <p>20 Questions • 20 Marks</p>
+    </div>
+
+    <div class="test-box" id="quiz">
+
+        <div class="progress-text" id="progressText">
+            Question 1 of 20
+        </div>
+
+        <div class="progress">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="question" id="question"></div>
+
+        <div id="options"></div>
+
+        <div class="buttons">
+            <button class="previous" id="prevBtn" onclick="previousQuestion()">
+                ← Previous
+            </button>
+
+            <button class="next" id="nextBtn" onclick="nextQuestion()">
+                Next →
+            </button>
+
+            <button class="submit" id="submitBtn" onclick="submitTest()" style="display:none">
+                Submit Test
+            </button>
+        </div>
+
+    </div>
+
+    <div id="result"></div>
+
+    <div style="text-align:center">
+        <a href="index.html" class="back">← Back to Home</a>
+    </div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+q: "What happens when cold air moves under warm air?",
+o: [
+"It pushes warm air upwards.",
+"It pushes warm air downwards.",
+"It stops the warm air from moving.",
+"It turns warm air into ice."
+],
+a: 0,
+e: "Cold air moves underneath warm air and pushes it upwards."
+},
+
+{
+q: "What happens to warm air as it rises?",
+o: [
+"It becomes hotter.",
+"It cools down.",
+"It immediately freezes.",
+"It stops moving."
+],
+a: 1,
+e: "Rising air expands and cools as the surrounding air pressure decreases."
+},
+
+{
+q: "What happens when water vapour condenses?",
+o: [
+"It forms tiny water droplets.",
+"It forms strong winds.",
+"It produces dust.",
+"It forms rocks."
+],
+a: 0,
+e: "Condensation changes water vapour into tiny liquid water droplets."
+},
+
+{
+q: "What do tiny water droplets form together?",
+o: [
+"Mountains",
+"Clouds",
+"Lightning",
+"Wind currents"
+],
+a: 1,
+e: "Tiny water droplets collect together and form clouds."
+},
+
+{
+q: "What is released during condensation?",
+o: [
+"Oxygen",
+"Carbon dioxide",
+"Heat",
+"Electricity"
+],
+a: 2,
+e: "Condensation releases latent heat into the surrounding air."
+},
+
+{
+q: "How does released heat affect the surrounding air?",
+o: [
+"It makes the air warmer.",
+"It makes the air disappear.",
+"It turns the air into water.",
+"It stops the air from rising."
+],
+a: 0,
+e: "The released heat warms the air and helps it rise further."
+},
+
+{
+q: "What develops as warm air continues rising?",
+o: [
+"A small dust cloud",
+"A huge storm cloud",
+"A layer of snow",
+"A dry wind"
+],
+a: 1,
+e: "A huge storm cloud develops vertically due to rising air."
+},
+
+{
+q: "In which direction does a thunderstorm cloud develop?",
+o: [
+"Only sideways",
+"Only downwards",
+"Vertically upwards",
+"Underground"
+],
+a: 2,
+e: "Strong upward air movement causes the storm cloud to grow vertically."
+},
+
+{
+q: "What can happen to water droplets in the upper parts of a storm cloud?",
+o: [
+"They turn into dust.",
+"They freeze into ice particles.",
+"They become soil.",
+"They disappear permanently."
+],
+a: 1,
+e: "Very cold temperatures can freeze water droplets into ice particles."
+},
+
+{
+q: "What can happen to ice particles inside a storm cloud?",
+o: [
+"They fall down.",
+"They turn into sunlight.",
+"They become warm air.",
+"They stop gravity."
+],
+a: 0,
+e: "Ice particles can fall through the cloud along with other precipitation."
+},
+
+{
+q: "What causes the air to rise in the early stages of thunderstorm formation?",
+o: [
+"Cold air pushing warm air upwards",
+"Water falling from clouds",
+"Wind moving underground",
+"Ice particles heating the ground"
+],
+a: 0,
+e: "Cold air moves beneath warm air and forces it to rise."
+},
+
+{
+q: "What is the process called when water vapour changes into liquid droplets?",
+o: [
+"Evaporation",
+"Freezing",
+"Condensation",
+"Melting"
+],
+a: 2,
+e: "Condensation is the change of water vapour into liquid water."
+},
+
+{
+q: "Why does warm air continue rising after condensation releases heat?",
+o: [
+"The released heat keeps the air warmer.",
+"The air becomes solid.",
+"The cloud pulls the air upwards.",
+"The ice particles produce sunlight."
+],
+a: 0,
+e: "Released heat helps the air stay warm and continue rising."
+},
+
+{
+q: "Which of these is formed by tiny water droplets?",
+o: [
+"A thunderstorm cloud",
+"A rock formation",
+"A sand dune",
+"A mountain range"
+],
+a: 0,
+e: "Tiny condensed water droplets form clouds."
+},
+
+{
+q: "What type of air movement occurs when cooler air moves downwards?",
+o: [
+"Upward movement",
+"Downward movement",
+"Sideways movement only",
+"No movement"
+],
+a: 1,
+e: "Cooler air can move downwards, creating descending air currents."
+},
+
+{
+q: "Which statement about condensation is correct?",
+o: [
+"It releases heat.",
+"It removes all water from the atmosphere.",
+"It creates ice instantly in every cloud.",
+"It prevents clouds from forming."
+],
+a: 0,
+e: "Condensation releases heat and helps the rising air remain warm."
+},
+
+{
+q: "What is needed for clouds to form through condensation?",
+o: [
+"Water vapour cooling",
+"Only strong sunlight",
+"Dry air without moisture",
+"Hot rocks"
+],
+a: 0,
+e: "Water vapour cools and condenses into tiny droplets."
+},
+
+{
+q: "What is the result of strong upward air movement in a thunderstorm?",
+o: [
+"A vertically developing storm cloud",
+"A flat layer of dry soil",
+"A permanent clear sky",
+"A solid ice mountain"
+],
+a: 0,
+e: "Strong rising air helps the storm cloud develop vertically."
+},
+
+{
+q: "Which process helps warm air rise further during thunderstorm formation?",
+o: [
+"Condensation releasing heat",
+"Water droplets disappearing",
+"Ice particles turning into soil",
+"Cold air becoming solid"
+],
+a: 0,
+e: "Heat released during condensation warms the air and supports further rising."
+},
+
+{
+q: "Which sequence best describes the beginning of thunderstorm formation?",
+o: [
+"Cold air pushes warm air up → warm air cools → condensation forms clouds",
+"Warm air sinks → clouds disappear → cold air becomes hot",
+"Ice melts → clouds disappear → warm air sinks",
+"Rain falls → warm air stops → clouds become dry"
+],
+a: 0,
+e: "Cold air pushes warm air upwards. The warm air cools, and water vapour condenses to form clouds."
+}
+
+];
+
+let current = 0;
+let answers = new Array(questions.length).fill(null);
+
+function showQuestion() {
+
+    const q = questions[current];
+
+    document.getElementById("progressText").textContent =
+        `Question ${current + 1} of ${questions.length}`;
+
+    document.getElementById("progressFill").style.width =
+        ((current + 1) / questions.length * 100) + "%";
+
+    document.getElementById("question").textContent =
+        (current + 1) + ". " + q.q;
+
+    document.getElementById("options").innerHTML =
+        q.o.map((option, i) => `
+            <label class="option">
+                <input type="radio" name="answer"
+                value="${i}" ${answers[current] === i ? "checked" : ""}>
+                ${String.fromCharCode(65+i)}. ${option}
+            </label>
+        `).join("");
+
+    document.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener("change", function() {
+            answers[current] = Number(this.value);
+        });
+    });
+
+    document.getElementById("prevBtn").disabled = current === 0;
+
+    document.getElementById("nextBtn").style.display =
+        current === questions.length - 1 ? "none" : "inline-block";
+
+    document.getElementById("submitBtn").style.display =
+        current === questions.length - 1 ? "inline-block" : "none";
+}
+
+function nextQuestion() {
+    if (current < questions.length - 1) {
+        current++;
+        showQuestion();
+    }
+}
+
+function previousQuestion() {
+    if (current > 0) {
+        current--;
+        showQuestion();
+    }
+}
+
+function submitTest() {
+
+    const unanswered = answers.filter(a => a === null).length;
+
+    if (unanswered > 0) {
+        alert(`You still have ${unanswered} unanswered question(s).`);
+        return;
+    }
+
+    if (!confirm("Are you sure you want to submit your test?")) {
+        return;
+    }
+
+    let score = 0;
+
+    questions.forEach((q, i) => {
+        if (answers[i] === q.a) score++;
+    });
+
+    document.getElementById("quiz").style.display = "none";
+
+    let review = "";
+
+    questions.forEach((q, i) => {
+
+        const correct = answers[i] === q.a;
+
+        review += `
+            <div class="review">
+                <b>Q${i+1}. ${q.q}</b><br>
+
+                <span class="${correct ? 'correct' : 'wrong'}">
+                    ${correct ? '✓ Correct' : '✗ Incorrect'}
+                </span><br>
+
+                Your answer: ${answers[i] === null ? "Not answered" : q.o[answers[i]]}<br>
+
+                Correct answer: ${q.o[q.a]}<br>
+
+                <b>Explanation:</b> ${q.e}
+            </div>
+        `;
+    });
+
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("result").innerHTML = `
+        <h2 style="text-align:center">Test Completed! 🎉</h2>
+
+        <div class="score">${score} / 20</div>
+
+        <p style="text-align:center;color:#9db1ca">
+            ${score >= 18 ? "Excellent work! 🌟" :
+              score >= 14 ? "Great job! Keep practising! 👏" :
+              score >= 10 ? "Good effort! Revise the chapter once more." :
+              "Keep learning! You can improve with practice. 💪"}
+        </p>
+
+        <h3>Answer Review</h3>
+        ${review}
+
+        <div style="text-align:center">
+            <button class="next" onclick="location.reload()">
+                Retake Test
+            </button>
+        </div>
+    `;
+
+    window.scrollTo(0, 0);
+}
+
+showQuestion();
+
+</script>
+
+</body>
+</html>
