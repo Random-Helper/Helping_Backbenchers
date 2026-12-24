@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Test | Helping Backbenchers</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.smart-test-page{width:min(94%,920px);margin:38px auto 60px;padding:0 4px}
+.smart-hero{padding:clamp(24px,5vw,42px);border:1px solid #28527c;border-radius:23px;background:linear-gradient(125deg,#102b4b,#15517a);box-shadow:0 18px 45px #0003}
+.smart-kicker{color:#78d8e8;font-size:12px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase}
+.smart-hero h1{font-size:clamp(29px,5vw,43px);margin:8px 0;color:#fff!important}
+.smart-hero p{max-width:650px;color:#d0e3f7;margin:0}
+.smart-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.smart-pill{padding:6px 11px;border:1px solid #47749b;border-radius:30px;background:#0b2945;color:#d9edff;font-size:12px;font-weight:700}
+.smart-panel{margin-top:20px;padding:clamp(20px,4vw,32px);border:1px solid #1e3b5d;border-radius:19px;background:linear-gradient(145deg,#102945,#0b1d32);box-shadow:0 12px 32px #0002}
+.smart-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#a9bfd8;font-size:13px;font-weight:700}
+.smart-progress{height:8px;margin:13px 0 24px;border-radius:20px;background:#07182a;overflow:hidden}
+.smart-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#65a8ff,#65d5e8);border-radius:20px;transition:width .25s}
+.smart-topic{color:#65d5e8;font-size:12px;text-transform:uppercase;letter-spacing:1.5px;font-weight:700}
+.smart-question{white-space:pre-wrap;font-family:'Space Grotesk',sans-serif!important;font-size:clamp(19px,3vw,25px);line-height:1.5;margin:9px 0 20px;color:#f0f6ff!important}
+.smart-options{display:grid;gap:11px}
+.smart-option{width:100%;margin:0!important;padding:14px 16px!important;border:1px solid #315373!important;border-radius:13px!important;background:#0a1b2e!important;color:#e4efff!important;text-align:left!important;font:600 15px/1.55 'DM Sans',sans-serif!important;cursor:pointer;transition:.18s}
+.smart-option:hover:not(:disabled){border-color:#65a8ff!important;background:#123252!important;transform:translateY(-1px)}
+.smart-option:focus-visible,.smart-action:focus-visible{outline:3px solid #65d5e8;outline-offset:3px}
+.smart-option:disabled{opacity:1;cursor:default}
+.smart-option.correct{border-color:#36b887!important;background:#103b37!important;color:#a9f0d1!important}
+.smart-option.incorrect{border-color:#df7184!important;background:#3b1e2a!important;color:#ffc1cb!important}
+.smart-feedback{margin-top:17px;padding:13px 15px;border-radius:12px;background:#102c49;border:1px solid #315373;color:#dcecff;font-size:14px}
+.smart-feedback[hidden]{display:none}
+.smart-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.smart-action{border:1px solid #3976b2!important;border-radius:11px!important;background:#24558a!important;color:white!important;padding:11px 17px!important;font:700 14px 'DM Sans',sans-serif!important;text-align:center!important;width:auto!important;margin:0!important;cursor:pointer}
+.smart-action.secondary{background:#102945!important;border-color:#315373!important;color:#d7e8fa!important}
+.smart-action:hover{filter:brightness(1.15)}
+.smart-results h2{font-size:clamp(24px,4vw,32px);margin:0 0 6px}
+.smart-score{font:700 clamp(42px,8vw,64px)/1.2 'Space Grotesk',sans-serif;color:#8edcf0;margin:10px 0}
+.smart-result-list{display:grid;gap:10px;margin:20px 0}
+.smart-result-row{display:flex;justify-content:space-between;gap:12px;padding:13px 15px;background:#0a1b2e;border:1px solid #1e3b5d;border-radius:12px;color:#dcecff}
+.smart-result-row span:last-child{font-weight:700;white-space:nowrap}
+.smart-revise{padding:15px;border-radius:13px;background:#102c49;border:1px solid #315373;color:#dcecff}
+.smart-revise strong{color:#8edcf0}
+.smart-note{color:#8fa9c5;font-size:12px;margin:16px 2px 0}
+@media(max-width:600px){.smart-test-page{margin:20px auto 40px}.smart-hero{border-radius:18px}.smart-panel{border-radius:16px}.smart-result-row{font-size:13px}}
+</style>
+</head>
+<body>
+<main class="smart-test-page" id="smartApp">
+  <section class="smart-hero">
+    <div class="smart-kicker">Adaptive practice</div>
+    <h1>🧠 Smart Test</h1>
+    <p>A practice test that adjusts its difficulty as you answer. Try your best, then see which topics deserve another look.</p>
+    <div class="smart-meta">
+      <span class="smart-pill">3 topics</span>
+      <span class="smart-pill">9 questions</span>
+      <span class="smart-pill">Easy · Medium · Hard</span>
+    </div>
+  </section>
+  <section class="smart-panel" id="testPanel" aria-live="polite"></section>
+  <p class="smart-note">Questions are selected from the built-in practice bank. Your score stays on this page and is not submitted anywhere.</p>
+</main>
+<script>
+const BANK=[
+["Python loops",1,"How many times does this run?\nfor i in range(3):",["3","2","4"]],
+["Python loops",1,"Which keyword exits a loop early?",["break","stop","skip"]],
+["Python loops",2,"What numbers does range(2, 8, 2) give?",["2, 4, 6","2, 4, 6, 8","4, 6, 8"]],
+["Python loops",2,"What does continue do?",["Jumps to the next round","Ends the loop","Restarts from the first round"]],
+["Python loops",3,"What is printed?\nt = 0\nfor i in range(1, 4):\n    for j in range(i):\n        t += 1\nprint(t)",["6","3","9"]],
+["Python loops",3,"When does a loop’s else block run?",["When the loop ends without break","Only after break","Only if the loop never starts"]],
+["Data science",1,"What is the mean of 2, 4, 9?",["5","4","9"]],
+["Data science",1,"Which chart best shows change over time?",["Line chart","Pie chart","Single number"]],
+["Data science",2,"What is the median of 7, 1, 3, 9?",["5","3","7"]],
+["Data science",2,"Which is affected most by one huge outlier?",["Mean","Median","Mode"]],
+["Data science",3,"A model scores 99% on training data and 55% on new data. This is:",["Overfitting","Underfitting","Good generalisation"]],
+["Data science",3,"A correlation of −0.9 means:",["A strong negative linear relationship","A weak relationship","One variable causes the other to fall"]],
+["Forces",1,"What is the SI unit of force?",["Newton","Joule","Watt"]],
+["Forces",1,"Which force opposes sliding?",["Friction","Magnetism","Upthrust"]],
+["Forces",2,"Force needed to accelerate 4 kg at 3 m/s²?",["12 N","7 N","1.33 N"]],
+["Forces",2,"Net force on a car moving at constant velocity is:",["Zero","Forward","Equal to its weight"]],
+["Forces",3,"A 2 kg block is pushed with 10 N against 4 N friction. Acceleration?",["3 m/s²","5 m/s²","7 m/s²"]],
+["Forces",3,"A book rests on a table. The reaction pair to the book’s weight is:",["The book’s pull on the Earth","The table pushing the book up","The book pushing on the table"]]
+];
+const TOPICS=["Python loops","Data science","Forces"];
+const LEVEL=["","Easy","Medium","Hard"];
+const TOTAL=9;
+const panel=document.getElementById("testPanel");
+let level=2,number=0,used=new Set(),stats={};
+
+function resetTest(){
+  level=2;number=0;used=new Set();stats={};
+  TOPICS.forEach(topic=>stats[topic]={right:0,asked:0});
+  showQuestion();
+}
+function showQuestion(){
+  const topic=TOPICS[number%TOPICS.length];
+  const candidates=BANK.filter(q=>q[0]===topic&&!used.has(q));
+  candidates.sort((a,b)=>Math.abs(a[1]-level)-Math.abs(b[1]-level));
+  const q=candidates[0];
+  if(!q){showResults();return;}
+  used.add(q);
+  panel.innerHTML="";
+  const top=document.createElement("div");top.className="smart-topline";
+  const count=document.createElement("span");count.textContent="QUESTION "+(number+1)+" OF "+TOTAL;
+  const difficulty=document.createElement("span");difficulty.textContent="Starting level: "+LEVEL[q[1]];
+  top.append(count,difficulty);panel.append(top);
+  const progress=document.createElement("div");progress.className="smart-progress";
+  progress.setAttribute("role","progressbar");progress.setAttribute("aria-valuemin","0");progress.setAttribute("aria-valuemax",String(TOTAL));progress.setAttribute("aria-valuenow",String(number));
+  const fill=document.createElement("div");fill.className="smart-progress-fill";fill.style.width=(number/TOTAL*100)+"%";progress.append(fill);panel.append(progress);
+  const topicLabel=document.createElement("div");topicLabel.className="smart-topic";topicLabel.textContent=topic;panel.append(topicLabel);
+  const question=document.createElement("h2");question.className="smart-question";question.textContent=q[2];panel.append(question);
+  const options=document.createElement("div");options.className="smart-options";panel.append(options);
+  const shuffled=q[3].map((answer,index)=>({answer,correct:index===0})).sort(()=>Math.random()-.5);
+  let locked=false;
+  shuffled.forEach(option=>{
+    const button=document.createElement("button");button.type="button";button.className="smart-option";button.textContent=option.answer;
+    button.addEventListener("click",()=>{
+      if(locked)return;locked=true;
+      options.querySelectorAll("button").forEach((b,i)=>{b.disabled=true;if(shuffled[i].correct)b.classList.add("correct");});
+      if(!option.correct)button.classList.add("incorrect");
+      stats[topic].asked++;if(option.correct)stats[topic].right++;
+      level=Math.min(3,Math.max(1,q[1]+(option.correct?1:-1)));
+      const feedback=document.createElement("div");feedback.className="smart-feedback";feedback.setAttribute("role","status");
+      feedback.textContent=option.correct?"Correct! Your next question may be more challenging.":"Not quite. The correct answer is highlighted in green. Your next question may be easier.";
+      panel.append(feedback);
+      const actions=document.createElement("div");actions.className="smart-actions";
+      const next=document.createElement("button");next.type="button";next.className="smart-action";next.textContent=number+1<TOTAL?"Next question →":"See my results →";
+      next.addEventListener("click",()=>{number++;if(number<TOTAL)showQuestion();else showResults();});
+      actions.append(next);panel.append(actions);next.focus();
+    });
+    options.append(button);
+  });
+}
+function showResults(){
+  const score=TOPICS.reduce((sum,topic)=>sum+stats[topic].right,0);
+  const weak=TOPICS.filter(topic=>stats[topic].asked>0&&stats[topic].right/stats[topic].asked<.7);
+  panel.innerHTML="";
+  const results=document.createElement("div");results.className="smart-results";
+  const heading=document.createElement("h2");heading.textContent="Test complete!";
+  const scoreText=document.createElement("div");scoreText.className="smart-score";scoreText.textContent=score+" / "+TOTAL;
+  const intro=document.createElement("p");intro.textContent="Here's how you did across the three topics.";
+  const list=document.createElement("div");list.className="smart-result-list";
+  TOPICS.forEach(topic=>{
+    const row=document.createElement("div");row.className="smart-result-row";
+    const name=document.createElement("span");name.textContent=topic;
+    const result=document.createElement("span");result.textContent=stats[topic].right+" / "+stats[topic].asked+" correct";
+    row.append(name,result);list.append(row);
+  });
+  const revise=document.createElement("div");revise.className="smart-revise";
+  const label=document.createElement("strong");label.textContent=weak.length?"Topics to revise: ":"Revision check: ";
+  revise.append(label,document.createTextNode(weak.length?weak.join(", "):"No weak topics flagged this time. Keep practising!"));
+  const actions=document.createElement("div");actions.className="smart-actions";
+  const again=document.createElement("button");again.type="button";again.className="smart-action";again.textContent="Take the test again ↻";again.addEventListener("click",resetTest);
+  const back=document.createElement("a");back.className="smart-action secondary";back.href="tests-home.html";back.textContent="Back to Practice Tests";
+  actions.append(again,back);
+  results.append(heading,scoreText,intro,list,revise,actions);panel.append(results);
+}
+resetTest();
+</script>
+<script src="site.js"></script>
+</body>
+</html>
