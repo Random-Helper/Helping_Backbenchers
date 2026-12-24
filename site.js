@@ -4,6 +4,7 @@
     ["term1.html","📘","Term 1"],
     ["term2.html","📗","Term 2"],
     ["tests-home.html","✎","Practice tests"],
+    ["random-picker.html","🎲","Random Picker"],
     ["game.html","🎮","Backbench Runner"],
     ["reviews.html","☆","Reviews"],
     ["credits.html","ⓘ","Credits"]
