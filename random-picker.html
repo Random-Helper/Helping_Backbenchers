@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Random Picker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 10px;
+    background: #f4f6f8;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    width: 500px;
+    height: 500px;
+    background-image: url("logo.jpg");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0.08;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+h1, h2 {
+    font-family: 'Poppins', Arial, sans-serif;
+    text-align: center;
+}
+
+textarea {
+    width: 100%;
+    min-height: 180px;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    resize: vertical;
+}
+
+button, .back {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: black;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+button:hover, .back:hover {
+    background: #333;
+}
+
+#result {
+    margin-top: 25px;
+    padding: 20px;
+    background: #f0f4ff;
+    border-radius: 10px;
+    text-align: center;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 24px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.watermark {
+    position: fixed;
+    bottom: 10px;
+    right: 15px;
+    font-size: 14px;
+    opacity: 0.5;
+    width: auto;
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: 95%;
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    body::before {
+        width: 250px;
+        height: 250px;
+    }
+
+    .watermark {
+        font-size: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>🎲 Random Picker</h1>
+
+<p style="text-align:center;">
+Enter your names or options below, with one option per line.
+</p>
+
+<textarea id="options" placeholder="Example:
+Option 1
+Option 2
+Option 3"></textarea>
+
+<div style="text-align:center;">
+    <button onclick="pickRandom()">Pick Randomly 🎲</button>
+    <button onclick="clearOptions()">Clear</button>
+</div>
+
+<div id="result">Your result will appear here!</div>
+
+<p class="watermark"><i>Made by Tushar</i></p>
+
+<p style="text-align:center;">
+<i>Made by a backbencher, for backbenchers ❤️</i>
+</p>
+
+<a class="back" href="index.html">← Back to Home</a>
+
+</div>
+
+<script>
+function pickRandom() {
+    let text = document.getElementById("options").value;
+
+    let options = text.split("\n")
+        .map(item => item.trim())
+        .filter(item => item !== "");
+
+    if (options.length === 0) {
+        document.getElementById("result").textContent =
+            "Please enter some options first!";
+        return;
+    }
+
+    let randomIndex = Math.floor(Math.random() * options.length);
+
+    document.getElementById("result").textContent =
+        "🎉 " + options[randomIndex];
+}
+
+function clearOptions() {
+    document.getElementById("options").value = "";
+    document.getElementById("result").textContent =
+        "Your result will appear here!";
+}
+</script>
+
+<script src="site.js"></script>
+</body>
+</html>
