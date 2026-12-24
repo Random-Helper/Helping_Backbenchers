@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Light - Mirrors and Lenses</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #081426;
+    color: #eaf2ff;
+    font-family: 'Poppins', sans-serif;
+}
+
+header {
+    background: #10294b;
+    text-align: center;
+    padding: 28px 15px;
+    border-bottom: 1px solid #284568;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 25px;
+}
+
+header p {
+    color: #a9c4e8;
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+.back {
+    display: inline-block;
+    margin: 20px;
+    padding: 9px 17px;
+    background: #193b65;
+    color: white;
+    text-decoration: none;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.container {
+    max-width: 1350px;
+    margin: auto;
+    padding: 15px 22px 50px;
+}
+
+.intro {
+    text-align: center;
+    color: #b8cce5;
+    font-size: 14px;
+    margin: 10px auto 25px;
+}
+
+.center-topic {
+    width: fit-content;
+    max-width: 95%;
+    margin: 20px auto 0;
+    padding: 17px 30px;
+    background: #174c86;
+    border: 2px solid #438bd1;
+    border-radius: 18px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 700;
+    box-shadow: 0 5px 22px #0005;
+}
+
+/* CURVED BRANCHES */
+
+.branch-lines {
+    width: 100%;
+    height: 105px;
+    display: block;
+    overflow: visible;
+}
+
+.branch-lines path {
+    fill: none;
+    stroke: #6399d2;
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.mindmap {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 15px;
+    align-items: start;
+}
+
+.topic {
+    background: #10233d;
+    border: 1px solid #29496e;
+    border-radius: 15px;
+    padding: 15px;
+    min-width: 0;
+    position: relative;
+}
+
+.topic h2 {
+    font-size: 17px;
+    color: #80bcff;
+    margin: 0 0 17px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #345579;
+}
+
+.branch {
+    position: relative;
+    margin: 0 0 17px 7px;
+    padding: 10px 10px 10px 14px;
+    border-left: 2px solid #548dc5;
+    border-radius: 0 0 0 12px;
+}
+
+.branch:last-child {
+    margin-bottom: 0;
+}
+
+.branch h3 {
+    color: #e4efff;
+    font-size: 13px;
+    margin: 0 0 6px;
+}
+
+.branch p, .branch li {
+    color: #c2d1e5;
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.branch ul {
+    padding-left: 17px;
+    margin: 5px 0 0;
+}
+
+.highlight {
+    color: #8ec6ff;
+    font-weight: 600;
+}
+
+.note {
+    background: #142e4c;
+    border-left: 3px solid #57a6ed;
+    padding: 12px;
+    margin-top: 12px;
+    border-radius: 7px;
+    color: #c8dcf4;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.bottom-note {
+    margin-top: 30px;
+    background: #10294b;
+    border: 1px solid #345779;
+    padding: 18px;
+    border-radius: 13px;
+    text-align: center;
+    color: #c6d9f1;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #7893b4;
+    font-size: 11px;
+}
+
+/* TABLET */
+
+@media(max-width: 1050px) {
+    .mindmap {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .branch-lines {
+        display: none;
+    }
+
+    .topic {
+        margin-top: 15px;
+    }
+}
+
+/* PHONE */
+
+@media(max-width: 600px) {
+    header h1 {
+        font-size: 21px;
+    }
+
+    .container {
+        padding: 10px 13px 35px;
+    }
+
+    .center-topic {
+        font-size: 17px;
+        padding: 14px 19px;
+    }
+
+    .mindmap {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin-left: 8px;
+        border-left: 3px solid #548dc5;
+        padding-left: 13px;
+    }
+
+    .topic {
+        margin: 0;
+    }
+
+    .topic h2 {
+        font-size: 16px;
+    }
+
+    .branch p, .branch li {
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🔦 Light – Mirrors and Lenses</h1>
+    <p>Science Notes | Term 2</p>
+</header>
+
+<a href="javascript:history.back()" class="back">← Go Back</a>
+
+<div class="container">
+
+    <p class="intro">
+        Explore the important concepts of light through this mind map.
+        Follow the branches to understand each topic.
+    </p>
+
+    <div class="center-topic">
+        🔦 LIGHT – MIRRORS AND LENSES
+    </div>
+
+    <!-- CURVED CONNECTING LINES -->
+
+    <svg class="branch-lines" viewBox="0 0 1000 110"
+         preserveAspectRatio="none">
+        <path d="M500 0 C500 50 100 35 100 105"/>
+        <path d="M500 0 C500 50 300 35 300 105"/>
+        <path d="M500 0 C500 50 500 35 500 105"/>
+        <path d="M500 0 C500 50 700 35 700 105"/>
+        <path d="M500 0 C500 50 900 35 900 105"/>
+    </svg>
+
+    <div class="mindmap">
+
+        <!-- LIGHT -->
+
+        <section class="topic">
+            <h2>💡 Light</h2>
+
+            <div class="branch">
+                <h3>Travelling of light</h3>
+                <p>Light travels in <span class="highlight">straight lines</span> in a uniform medium.</p>
+            </div>
+
+            <div class="branch">
+                <h3>Two important phenomena</h3>
+                <ul>
+                    <li><b>Reflection:</b> Light bounces back after striking a surface.</li>
+                    <li><b>Refraction:</b> Light bends when it passes from one medium to another.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- REFLECTION -->
+
+        <section class="topic">
+            <h2>↗️ Reflection</h2>
+
+            <div class="branch">
+                <h3>Important terms</h3>
+                <ul>
+                    <li><b>Incident ray:</b> Light ray that strikes a surface.</li>
+                    <li><b>Reflected ray:</b> Light ray that bounces back.</li>
+                    <li><b>Point of incidence:</b> The point where light strikes the surface.</li>
+                    <li><b>Normal:</b> An imaginary perpendicular line drawn at the point of incidence.</li>
+                </ul>
+            </div>
+
+            <div class="branch">
+                <h3>Angles</h3>
+                <ul>
+                    <li><b>Angle of incidence:</b> Angle between the incident ray and normal.</li>
+                    <li><b>Angle of reflection:</b> Angle between the reflected ray and normal.</li>
+                </ul>
+            </div>
+
+            <div class="branch">
+                <h3>First law of reflection</h3>
+                <p>The incident ray, reflected ray and normal all lie in the same plane.</p>
+            </div>
+
+            <div class="branch">
+                <h3>Second law of reflection</h3>
+                <p>Angle of incidence is always equal to angle of reflection.</p>
+                <div class="note">∠i = ∠r</div>
+            </div>
+        </section>
+
+        <!-- MIRRORS -->
+
+        <section class="topic">
+            <h2>🪞 Mirrors</h2>
+
+            <div class="branch">
+                <h3>Plane mirror</h3>
+                <p>A flat mirror with a reflective coating of silver or aluminium.</p>
+                <ul>
+                    <li>Forms a virtual and upright image.</li>
+                    <li>Image is the same size as the object.</li>
+                    <li>Image appears the same distance behind the mirror as the object is in front.</li>
+                    <li>Image cannot be captured on a screen.</li>
+                </ul>
+            </div>
+
+            <div class="branch">
+                <h3>Spherical mirrors</h3>
+                <p>Mirrors with curved reflecting surfaces. They are of two types:</p>
+            </div>
+
+            <div class="branch">
+                <h3>Concave mirror</h3>
+                <p>Its inner curved surface reflects light.</p>
+                <ul>
+                    <li>Converges (concentrates) light.</li>
+                    <li>Can form real and virtual images.</li>
+                </ul>
+            </div>
+
+            <div class="branch">
+                <h3>Convex mirror</h3>
+                <p>Its outer curved surface reflects light.</p>
+                <ul>
+                    <li>Diverges (spreads) light.</li>
+                    <li>Forms virtual and smaller images.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- LENSES -->
+
+        <section class="topic">
+            <h2>🔍 Lenses</h2>
+
+            <div class="branch">
+                <h3>Convex lens</h3>
+                <p>Thicker at the centre and thinner at the edges.</p>
+                <ul>
+                    <li>Converges (concentrates) light.</li>
+                    <li>Also called a converging lens.</li>
+                    <li>Can form real and virtual images.</li>
+                    <li>Used in magnifying glasses.</li>
+                </ul>
+            </div>
+
+            <div class="branch">
+                <h3>Concave lens</h3>
+                <p>Thinner at the centre and thicker at the edges.</p>
+                <ul>
+                    <li>Diverges (spreads) light.</li>
+                    <li>Also called a diverging lens.</li>
+                    <li>Forms virtual, upright and smaller images.</li>
+                    <li>Used in spectacles for people who cannot see distant objects clearly.</li>
+                </ul>
+            </div>
+
+            <div class="note">
+                <b>Remember:</b><br>
+                Convex = Converges light.<br>
+                Concave = Diverges light.
+            </div>
+        </section>
+
+        <!-- REFRACTION -->
+
+        <section class="topic">
+            <h2>🌈 Refraction</h2>
+
+            <div class="branch">
+                <h3>Meaning</h3>
+                <p>Refraction is the bending of light when it passes from one transparent medium to another because its speed changes.</p>
+            </div>
+
+            <div class="branch">
+                <h3>Why does it happen?</h3>
+                <p>Light travels at different speeds in different transparent materials. This change in speed causes light to bend.</p>
+            </div>
+
+            <div class="branch">
+                <h3>Examples</h3>
+                <ul>
+                    <li>A pencil placed in a glass of water appears bent.</li>
+                    <li>Light bends when passing through glass and back into air.</li>
+                </ul>
+            </div>
+
+            <div class="branch">
+                <h3>Connection with lenses</h3>
+                <p>Refraction makes convex lenses converge light and concave lenses diverge light.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <div class="bottom-note">
+        💡 <b>Quick Revision Tip</b><br>
+        Reflection means light bounces back.
+        Refraction means light bends.
+        Convex lenses converge light, while concave lenses diverge it.
+    </div>
+
+</div>
+
+<footer>
+    Helping Backbenchers | Made by Tushar
+</footer>
+
+</body>
+</html>
