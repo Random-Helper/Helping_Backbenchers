@@ -1,160 +1,1264 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Smart Test | Helping Backbenchers</title>
-<link rel="stylesheet" href="styles.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
-.smart-test-page{width:min(94%,920px);margin:38px auto 60px;padding:0 4px}
-.smart-hero{padding:clamp(24px,5vw,42px);border:1px solid #28527c;border-radius:23px;background:linear-gradient(125deg,#102b4b,#15517a);box-shadow:0 18px 45px #0003}
-.smart-kicker{color:#78d8e8;font-size:12px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase}
-.smart-hero h1{font-size:clamp(29px,5vw,43px);margin:8px 0;color:#fff!important}
-.smart-hero p{max-width:650px;color:#d0e3f7;margin:0}
-.smart-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
-.smart-pill{padding:6px 11px;border:1px solid #47749b;border-radius:30px;background:#0b2945;color:#d9edff;font-size:12px;font-weight:700}
-.smart-panel{margin-top:20px;padding:clamp(20px,4vw,32px);border:1px solid #1e3b5d;border-radius:19px;background:linear-gradient(145deg,#102945,#0b1d32);box-shadow:0 12px 32px #0002}
-.smart-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#a9bfd8;font-size:13px;font-weight:700}
-.smart-progress{height:8px;margin:13px 0 24px;border-radius:20px;background:#07182a;overflow:hidden}
-.smart-progress-fill{height:100%;width:0;background:linear-gradient(90deg,#65a8ff,#65d5e8);border-radius:20px;transition:width .25s}
-.smart-topic{color:#65d5e8;font-size:12px;text-transform:uppercase;letter-spacing:1.5px;font-weight:700}
-.smart-question{white-space:pre-wrap;font-family:'Space Grotesk',sans-serif!important;font-size:clamp(19px,3vw,25px);line-height:1.5;margin:9px 0 20px;color:#f0f6ff!important}
-.smart-options{display:grid;gap:11px}
-.smart-option{width:100%;margin:0!important;padding:14px 16px!important;border:1px solid #315373!important;border-radius:13px!important;background:#0a1b2e!important;color:#e4efff!important;text-align:left!important;font:600 15px/1.55 'DM Sans',sans-serif!important;cursor:pointer;transition:.18s}
-.smart-option:hover:not(:disabled){border-color:#65a8ff!important;background:#123252!important;transform:translateY(-1px)}
-.smart-option:focus-visible,.smart-action:focus-visible{outline:3px solid #65d5e8;outline-offset:3px}
-.smart-option:disabled{opacity:1;cursor:default}
-.smart-option.correct{border-color:#36b887!important;background:#103b37!important;color:#a9f0d1!important}
-.smart-option.incorrect{border-color:#df7184!important;background:#3b1e2a!important;color:#ffc1cb!important}
-.smart-feedback{margin-top:17px;padding:13px 15px;border-radius:12px;background:#102c49;border:1px solid #315373;color:#dcecff;font-size:14px}
-.smart-feedback[hidden]{display:none}
-.smart-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.smart-action{border:1px solid #3976b2!important;border-radius:11px!important;background:#24558a!important;color:white!important;padding:11px 17px!important;font:700 14px 'DM Sans',sans-serif!important;text-align:center!important;width:auto!important;margin:0!important;cursor:pointer}
-.smart-action.secondary{background:#102945!important;border-color:#315373!important;color:#d7e8fa!important}
-.smart-action:hover{filter:brightness(1.15)}
-.smart-results h2{font-size:clamp(24px,4vw,32px);margin:0 0 6px}
-.smart-score{font:700 clamp(42px,8vw,64px)/1.2 'Space Grotesk',sans-serif;color:#8edcf0;margin:10px 0}
-.smart-result-list{display:grid;gap:10px;margin:20px 0}
-.smart-result-row{display:flex;justify-content:space-between;gap:12px;padding:13px 15px;background:#0a1b2e;border:1px solid #1e3b5d;border-radius:12px;color:#dcecff}
-.smart-result-row span:last-child{font-weight:700;white-space:nowrap}
-.smart-revise{padding:15px;border-radius:13px;background:#102c49;border:1px solid #315373;color:#dcecff}
-.smart-revise strong{color:#8edcf0}
-.smart-note{color:#8fa9c5;font-size:12px;margin:16px 2px 0}
-@media(max-width:600px){.smart-test-page{margin:20px auto 40px}.smart-hero{border-radius:18px}.smart-panel{border-radius:16px}.smart-result-row{font-size:13px}}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #081426;
+    color: #eaf2ff;
+    font-family: 'Poppins', sans-serif;
+}
+
+header {
+    background: #10294b;
+    padding: 25px 15px;
+    text-align: center;
+    border-bottom: 1px solid #294568;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+header p {
+    color: #a9c4e8;
+    font-size: 12px;
+}
+
+.back {
+    display: inline-block;
+    margin: 20px;
+    background: #193b65;
+    color: white;
+    text-decoration: none;
+    padding: 9px 17px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.container {
+    max-width: 750px;
+    margin: 15px auto 50px;
+    padding: 0 17px;
+}
+
+.card {
+    background: #10233d;
+    border: 1px solid #29496e;
+    border-radius: 16px;
+    padding: 23px;
+    margin-bottom: 18px;
+}
+
+h2 {
+    font-size: 20px;
+    margin-top: 0;
+}
+
+p {
+    line-height: 1.7;
+}
+
+.muted {
+    color: #a9bfd9;
+    font-size: 13px;
+}
+
+.topic-label {
+    display: inline-block;
+    background: #193d66;
+    color: #a9d2ff;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+.level {
+    float: right;
+    padding: 5px 11px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.easy {
+    background: #174b3b;
+    color: #8bf0c3;
+}
+
+.medium {
+    background: #55431b;
+    color: #ffdb83;
+}
+
+.hard {
+    background: #582c37;
+    color: #ff9eae;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #b6cce5;
+    margin-bottom: 9px;
+}
+
+.progress {
+    height: 8px;
+    background: #243b58;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 22px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #56a7f0;
+    transition: width .3s;
+}
+
+.question {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.6;
+    margin: 12px 0 22px;
+}
+
+.option {
+    display: block;
+    width: 100%;
+    padding: 13px 15px;
+    margin: 10px 0;
+    text-align: left;
+    background: #172e4b;
+    border: 1px solid #365779;
+    border-radius: 10px;
+    color: #eaf2ff;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.option:hover:not(:disabled) {
+    background: #21466e;
+    border-color: #6aadeb;
+}
+
+.option:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.option.correct {
+    background: #164d3a;
+    border-color: #36bd85;
+}
+
+.option.wrong {
+    background: #572b37;
+    border-color: #df6379;
+}
+
+button {
+    font-family: inherit;
+}
+
+.main-btn {
+    width: 100%;
+    padding: 13px;
+    background: #2676c3;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 14px;
+}
+
+.main-btn:hover {
+    background: #348bdc;
+}
+
+.main-btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.feedback {
+    padding: 13px;
+    border-radius: 9px;
+    margin-top: 16px;
+    font-size: 13px;
+    line-height: 1.7;
+    display: none;
+}
+
+.feedback.good {
+    display: block;
+    background: #153e32;
+    color: #a1f0cd;
+}
+
+.feedback.bad {
+    display: block;
+    background: #4b2732;
+    color: #ffb0bd;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.result-score {
+    font-size: 48px;
+    font-weight: 700;
+    color: #83c2ff;
+    text-align: center;
+    margin: 12px 0;
+}
+
+.result-sub {
+    text-align: center;
+    color: #b7cce4;
+    font-size: 13px;
+}
+
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.stat {
+    background: #19314e;
+    padding: 15px 7px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    font-size: 21px;
+    color: #8cc6ff;
+}
+
+.stat span {
+    color: #b2c7df;
+    font-size: 10px;
+}
+
+.review-item {
+    background: #172e4b;
+    padding: 13px;
+    border-radius: 9px;
+    margin: 10px 0;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.review-item b {
+    color: #ffb0bd;
+}
+
+footer {
+    text-align: center;
+    color: #718aa8;
+    font-size: 11px;
+    padding: 20px;
+}
+
+@media(max-width: 500px) {
+    header h1 {
+        font-size: 20px;
+    }
+
+    .card {
+        padding: 17px;
+    }
+
+    .question {
+        font-size: 15px;
+    }
+
+    .option {
+        font-size: 12px;
+    }
+}
 </style>
 </head>
-<body>
-<main class="smart-test-page" id="smartApp">
-  <section class="smart-hero">
-    <div class="smart-kicker">Adaptive practice</div>
-    <h1>🧠 Smart Test</h1>
-    <p>A practice test that adjusts its difficulty as you answer. Try your best, then see which topics deserve another look.</p>
-    <div class="smart-meta">
-      <span class="smart-pill">3 topics</span>
-      <span class="smart-pill">9 questions</span>
-      <span class="smart-pill">Easy · Medium · Hard</span>
-    </div>
-  </section>
-  <section class="smart-panel" id="testPanel" aria-live="polite"></section>
-  <p class="smart-note">Questions are selected from the built-in practice bank. Your score stays on this page and is not submitted anywhere.</p>
-</main>
-<script>
-const BANK=[
-["Python loops",1,"How many times does this run?\nfor i in range(3):",["3","2","4"]],
-["Python loops",1,"Which keyword exits a loop early?",["break","stop","skip"]],
-["Python loops",2,"What numbers does range(2, 8, 2) give?",["2, 4, 6","2, 4, 6, 8","4, 6, 8"]],
-["Python loops",2,"What does continue do?",["Jumps to the next round","Ends the loop","Restarts from the first round"]],
-["Python loops",3,"What is printed?\nt = 0\nfor i in range(1, 4):\n    for j in range(i):\n        t += 1\nprint(t)",["6","3","9"]],
-["Python loops",3,"When does a loop’s else block run?",["When the loop ends without break","Only after break","Only if the loop never starts"]],
-["Data science",1,"What is the mean of 2, 4, 9?",["5","4","9"]],
-["Data science",1,"Which chart best shows change over time?",["Line chart","Pie chart","Single number"]],
-["Data science",2,"What is the median of 7, 1, 3, 9?",["5","3","7"]],
-["Data science",2,"Which is affected most by one huge outlier?",["Mean","Median","Mode"]],
-["Data science",3,"A model scores 99% on training data and 55% on new data. This is:",["Overfitting","Underfitting","Good generalisation"]],
-["Data science",3,"A correlation of −0.9 means:",["A strong negative linear relationship","A weak relationship","One variable causes the other to fall"]],
-["Forces",1,"What is the SI unit of force?",["Newton","Joule","Watt"]],
-["Forces",1,"Which force opposes sliding?",["Friction","Magnetism","Upthrust"]],
-["Forces",2,"Force needed to accelerate 4 kg at 3 m/s²?",["12 N","7 N","1.33 N"]],
-["Forces",2,"Net force on a car moving at constant velocity is:",["Zero","Forward","Equal to its weight"]],
-["Forces",3,"A 2 kg block is pushed with 10 N against 4 N friction. Acceleration?",["3 m/s²","5 m/s²","7 m/s²"]],
-["Forces",3,"A book rests on a table. The reaction pair to the book’s weight is:",["The book’s pull on the Earth","The table pushing the book up","The book pushing on the table"]]
-];
-const TOPICS=["Python loops","Data science","Forces"];
-const LEVEL=["","Easy","Medium","Hard"];
-const TOTAL=9;
-const panel=document.getElementById("testPanel");
-let level=2,number=0,used=new Set(),stats={};
 
-function resetTest(){
-  level=2;number=0;used=new Set();stats={};
-  TOPICS.forEach(topic=>stats[topic]={right:0,asked:0});
-  showQuestion();
+<body>
+
+<header>
+    <h1>🧠 Smart Test</h1>
+    <p>Helping Backbenchers | Adaptive Learning</p>
+</header>
+
+<a href="javascript:history.back()" class="back">← Go Back</a>
+
+<div class="container">
+
+    <!-- START SCREEN -->
+
+    <section class="card" id="startScreen">
+
+        <h2>Ready to test yourself? 🚀</h2>
+
+        <p class="muted">
+            This test adjusts its difficulty according to your answers.
+            The better you perform, the harder the questions become!
+        </p>
+
+        <div class="topic-label">20 Questions</div>
+        <div class="topic-label">3 Difficulty Levels</div>
+        <div class="topic-label">Adaptive System</div>
+
+        <div class="review-item">
+            🔦 <b>Chapter 1:</b> Light – Mirrors and Lenses
+        </div>
+
+        <div class="review-item">
+            🌦️ <b>Chapter 2:</b> Pressure and Weather
+        </div>
+
+        <p class="muted">
+            The test starts at Medium difficulty.
+            Correct answers increase difficulty, while incorrect
+            answers decrease it.
+        </p>
+
+        <button class="main-btn" onclick="startTest()">
+            Start Smart Test →
+        </button>
+
+    </section>
+
+
+    <!-- TEST SCREEN -->
+
+    <section class="card hidden" id="testScreen">
+
+        <div class="progress-info">
+            <span id="questionNumber">Question 1 / 20</span>
+            <span id="scoreDisplay">Score: 0</span>
+        </div>
+
+        <div class="progress">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div>
+            <span class="topic-label" id="topicLabel"></span>
+            <span class="level medium" id="levelLabel">MEDIUM</span>
+        </div>
+
+        <div class="question" id="questionText"></div>
+
+        <div id="options"></div>
+
+        <div class="feedback" id="feedback"></div>
+
+        <button class="main-btn hidden" id="nextBtn"
+                onclick="nextQuestion()">
+            Next Question →
+        </button>
+
+    </section>
+
+
+    <!-- RESULT SCREEN -->
+
+    <section class="card hidden" id="resultScreen">
+
+        <h2 style="text-align:center">Test Completed! 🎉</h2>
+
+        <div class="result-score" id="finalScore">0/20</div>
+
+        <p class="result-sub" id="resultMessage"></p>
+
+        <div class="stat-grid">
+
+            <div class="stat">
+                <strong id="correctCount">0</strong>
+                <span>Correct</span>
+            </div>
+
+            <div class="stat">
+                <strong id="wrongCount">0</strong>
+                <span>Incorrect</span>
+            </div>
+
+            <div class="stat">
+                <strong id="accuracy">0%</strong>
+                <span>Accuracy</span>
+            </div>
+
+        </div>
+
+        <h3>📚 Topic Performance</h3>
+
+        <div id="topicResults"></div>
+
+        <h3>🔍 Questions to Revise</h3>
+
+        <div id="reviewList"></div>
+
+        <button class="main-btn" onclick="location.reload()">
+            Try Again ↻
+        </button>
+
+        <a href="javascript:history.back()" class="back">
+            ← Back
+        </a>
+
+    </section>
+
+</div>
+
+<footer>
+    Helping Backbenchers | Made by Tushar
+</footer>
+
+
+<script>
+
+// ======================================
+// QUESTION BANK - 20 QUESTIONS
+// ======================================
+
+// Difficulty:
+// 1 = Easy
+// 2 = Medium
+// 3 = Hard
+
+const questions = [
+
+    // PRESSURE AND WEATHER - EASY
+
+    {
+        topic: "Pressure and Weather",
+        level: 1,
+        q: "What is a cyclone?",
+        options: [
+            "A rotating weather system around low pressure",
+            "A type of earthquake",
+            "A dry desert wind",
+            "A snowfall"
+        ],
+        answer: 0,
+        explanation: "A cyclone is a rotating weather system with winds spiralling around a low-pressure centre."
+    },
+
+    {
+        topic: "Pressure and Weather",
+        level: 1,
+        q: "In which direction does air generally move due to pressure differences?",
+        options: [
+            "Low pressure to high pressure",
+            "High pressure to low pressure",
+            "Only upwards",
+            "It does not move"
+        ],
+        answer: 1,
+        explanation: "Air generally moves from areas of high pressure towards areas of low pressure."
+    },
+
+    {
+        topic: "Pressure and Weather",
+        level: 1,
+        q: "Which is an important source of energy for tropical cyclones?",
+        options: [
+            "Cold mountain air",
+            "Dry desert sand",
+            "Warm ocean water",
+            "Snow-covered land"
+        ],
+        answer: 2,
+        explanation: "Warm ocean water supplies heat and moisture that help tropical cyclones develop."
+    },
+
+    // PRESSURE AND WEATHER - MEDIUM
+
+    {
+        topic: "Pressure and Weather",
+        level: 2,
+        q: "Why does warm air tend to rise?",
+        options: [
+            "It becomes less dense than surrounding cooler air",
+            "It becomes heavier",
+            "It loses all its moisture",
+            "It stops moving"
+        ],
+        answer: 0,
+        explanation: "Warm air expands and becomes less dense, so it tends to rise."
+    },
+
+    {
+        topic: "Pressure and Weather",
+        level: 2,
+        q: "What happens when moist air rises and cools?",
+        options: [
+            "It turns into solid rock",
+            "Water vapour condenses and forms clouds",
+            "Air pressure becomes zero",
+            "All winds stop"
+        ],
+        answer: 1,
+        explanation: "Cooling causes water vapour to condense into tiny water droplets, forming clouds."
+    },
+
+    {
+        topic: "Pressure and Weather",
+        level: 2,
+        q: "Which part of a tropical cyclone is usually relatively calm?",
+        options: [
+            "Eyewall",
+            "Rainbands",
+            "Eye",
+            "Outer bands"
+        ],
+        answer: 2,
+        explanation: "The eye is the relatively calm central region of a tropical cyclone."
+    },
+
+    {
+        topic: "Pressure and Weather",
+        level: 2,
+        q: "Why do tropical cyclones usually weaken after moving over land?",
+        options: [
+            "They receive more moisture",
+            "They lose access to their warm ocean energy source",
+            "Earth stops rotating",
+            "The air becomes completely still"
+        ],
+        answer: 1,
+        explanation: "Over land, cyclones lose their main source of warm, moist air and weaken."
+    },
+
+    // PRESSURE AND WEATHER - HARD
+
+    {
+        topic: "Pressure and Weather",
+        level: 3,
+        q: "Why does Earth's rotation help a cyclone develop a spinning motion?",
+        options: [
+            "It changes ocean water into ice",
+            "It bends moving air and helps the system rotate",
+            "It removes all clouds",
+            "It increases sunlight"
+        ],
+        answer: 1,
+        explanation: "Earth's rotation causes moving air to curve, helping the cyclone rotate."
+    },
+
+    {
+        topic: "Pressure and Weather",
+        level: 3,
+        q: "Which part of a tropical cyclone usually contains the strongest winds?",
+        options: [
+            "The eye",
+            "The eyewall",
+            "The calm outer atmosphere",
+            "The centre of the eye only"
+        ],
+        answer: 1,
+        explanation: "The eyewall is the ring of powerful thunderstorms surrounding the eye."
+    },
+
+    {
+        topic: "Pressure and Weather",
+        level: 3,
+        q: "A tropical cyclone moves over cooler ocean water. What is most likely to happen?",
+        options: [
+            "It gains unlimited energy",
+            "It immediately becomes a tornado",
+            "It may weaken because its energy supply decreases",
+            "It stops Earth's rotation"
+        ],
+        answer: 2,
+        explanation: "Cooler water supplies less heat and moisture, so the cyclone may weaken."
+    },
+
+
+    // LIGHT - EASY
+
+    {
+        topic: "Light – Mirrors and Lenses",
+        level: 1,
+        q: "In which direction does light travel in a uniform medium?",
+        options: [
+            "In curved lines",
+            "In straight lines",
+            "In circles",
+            "In random directions"
+        ],
+        answer: 1,
+        explanation: "Light travels in straight lines in a uniform medium."
+    },
+
+    {
+        topic: "Light – Mirrors and Lenses",
+        level: 1,
+        q: "What is reflection of light?",
+        options: [
+            "Bending of light",
+            "Absorption of light",
+            "Bouncing back of light from a surface",
+            "Production of light"
+        ],
+        answer: 2,
+        explanation: "Reflection happens when light strikes a surface and bounces back."
+    },
+
+    {
+        topic: "Light – Mirrors and Lenses",
+        level: 1,
+        q: "Which mirror forms an upright image of the same size as the object?",
+        options: [
+            "Concave mirror",
+            "Convex mirror",
+            "Plane mirror",
+            "None of these"
+        ],
+        answer: 2,
+        explanation: "A plane mirror forms a virtual, upright image of the same size."
+    },
+
+    // LIGHT - MEDIUM
+
+    {
+        topic: "Light – Mirrors and Lenses",
+        level: 2,
+        q: "What is the normal in reflection?",
+        options: [
+            "A curved line",
+            "A perpendicular line drawn at the point of incidence",
+            "The reflected ray",
+            "The mirror itself"
+        ],
+        answer: 1,
+        explanation: "The normal is an imaginary line perpendicular to the reflecting surface at the point of incidence."
+    },
+
+    {
+        topic: "Light – Mirrors and Lenses",
+        level: 2,
+        q: "According to the second law of reflection:",
+        options: [
+            "Angle of incidence = Angle of reflection",
+            "Angle of incidence is always double",
+            "Angle of reflection is always zero",
+            "Both angles are always 90 degrees"
+        ],
+        answer: 0,
+        explanation: "The angle of incidence is equal to the angle of reflection."
+    },
+
+    {
+        topic: "Light – Mirrors and Lenses",
+        level: 2,
+        q: "Which type of lens is thicker at the centre?",
+        options: [
+            "Concave lens",
+            "Convex lens",
+            "Both",
+            "Neither"
+        ],
+        answer: 1,
+        explanation: "A convex lens is thicker at the centre and thinner at the edges."
+    },
+
+    // LIGHT - HARD
+
+    {
+        topic: "Light – Mirrors and Lenses",
+        level: 3,
+        q: "A ray strikes a plane mirror at an angle of incidence of 35°. What is its angle of reflection?",
+        options: [
+            "55°",
+            "70°",
+            "35°",
+            "90°"
+        ],
+        answer: 2,
+        explanation: "The second law of reflection states that both angles are equal. Therefore, the answer is 35°."
+    },
+
+    {
+        topic: "Light – Mirrors and Lenses",
+        level: 3,
+        q: "Why can a virtual image not be captured on a screen?",
+        options: [
+            "It is always upside down",
+            "It is not formed by the actual meeting of light rays",
+            "It has no size",
+            "It does not involve light"
+        ],
+        answer: 1,
+        explanation: "A virtual image is formed where light rays only appear to meet, not where they actually meet."
+    },
+
+    {
+        topic: "Light – Mirrors and Lenses",
+        level: 3,
+        q: "A pencil appears bent when placed in a glass of water. Which phenomenon causes this?",
+        options: [
+            "Reflection",
+            "Absorption",
+            "Refraction",
+            "Dispersion"
+        ],
+        answer: 2,
+        explanation: "Refraction bends light as it passes from water or glass into air."
+    },
+
+    {
+        topic: "Light – Mirrors and Lenses",
+        level: 3,
+        q: "Which statement correctly compares a convex mirror and a concave lens?",
+        options: [
+            "Both converge light",
+            "Both diverge light",
+            "Both form only real images",
+            "Both are thicker at the centre"
+        ],
+        answer: 1,
+        explanation: "A convex mirror diverges reflected light, while a concave lens diverges transmitted light."
+    }
+
+];
+
+
+// ======================================
+// TEST VARIABLES
+// ======================================
+
+let currentQuestion = 0;
+let score = 0;
+
+let difficulty = 2;
+
+let correctAnswers = 0;
+let wrongAnswers = 0;
+
+let selectedQuestions = [];
+let answered = false;
+
+let topicStats = {
+    "Pressure and Weather": {
+        correct: 0,
+        wrong: 0
+    },
+
+    "Light – Mirrors and Lenses": {
+        correct: 0,
+        wrong: 0
+    }
+};
+
+let wrongQuestions = [];
+
+
+// ======================================
+// DIFFICULTY SYSTEM
+// ======================================
+
+function getLevelName(level) {
+
+    if(level === 1) return "EASY";
+
+    if(level === 2) return "MEDIUM";
+
+    return "HARD";
+
 }
-function showQuestion(){
-  const topic=TOPICS[number%TOPICS.length];
-  const candidates=BANK.filter(q=>q[0]===topic&&!used.has(q));
-  candidates.sort((a,b)=>Math.abs(a[1]-level)-Math.abs(b[1]-level));
-  const q=candidates[0];
-  if(!q){showResults();return;}
-  used.add(q);
-  panel.innerHTML="";
-  const top=document.createElement("div");top.className="smart-topline";
-  const count=document.createElement("span");count.textContent="QUESTION "+(number+1)+" OF "+TOTAL;
-  const difficulty=document.createElement("span");difficulty.textContent="Starting level: "+LEVEL[q[1]];
-  top.append(count,difficulty);panel.append(top);
-  const progress=document.createElement("div");progress.className="smart-progress";
-  progress.setAttribute("role","progressbar");progress.setAttribute("aria-valuemin","0");progress.setAttribute("aria-valuemax",String(TOTAL));progress.setAttribute("aria-valuenow",String(number));
-  const fill=document.createElement("div");fill.className="smart-progress-fill";fill.style.width=(number/TOTAL*100)+"%";progress.append(fill);panel.append(progress);
-  const topicLabel=document.createElement("div");topicLabel.className="smart-topic";topicLabel.textContent=topic;panel.append(topicLabel);
-  const question=document.createElement("h2");question.className="smart-question";question.textContent=q[2];panel.append(question);
-  const options=document.createElement("div");options.className="smart-options";panel.append(options);
-  const shuffled=q[3].map((answer,index)=>({answer,correct:index===0})).sort(()=>Math.random()-.5);
-  let locked=false;
-  shuffled.forEach(option=>{
-    const button=document.createElement("button");button.type="button";button.className="smart-option";button.textContent=option.answer;
-    button.addEventListener("click",()=>{
-      if(locked)return;locked=true;
-      options.querySelectorAll("button").forEach((b,i)=>{b.disabled=true;if(shuffled[i].correct)b.classList.add("correct");});
-      if(!option.correct)button.classList.add("incorrect");
-      stats[topic].asked++;if(option.correct)stats[topic].right++;
-      level=Math.min(3,Math.max(1,q[1]+(option.correct?1:-1)));
-      const feedback=document.createElement("div");feedback.className="smart-feedback";feedback.setAttribute("role","status");
-      feedback.textContent=option.correct?"Correct! Your next question may be more challenging.":"Not quite. The correct answer is highlighted in green. Your next question may be easier.";
-      panel.append(feedback);
-      const actions=document.createElement("div");actions.className="smart-actions";
-      const next=document.createElement("button");next.type="button";next.className="smart-action";next.textContent=number+1<TOTAL?"Next question →":"See my results →";
-      next.addEventListener("click",()=>{number++;if(number<TOTAL)showQuestion();else showResults();});
-      actions.append(next);panel.append(actions);next.focus();
+
+function getLevelClass(level) {
+
+    if(level === 1) return "easy";
+
+    if(level === 2) return "medium";
+
+    return "hard";
+
+}
+
+
+// Select unused questions closest to
+// the current difficulty.
+
+function selectNextQuestion() {
+
+    const remaining = questions.filter(q =>
+        !selectedQuestions.includes(q)
+    );
+
+    if(remaining.length === 0) return null;
+
+    // Find the closest available difficulty.
+
+    const closestDistance = Math.min(
+        ...remaining.map(q =>
+            Math.abs(q.level - difficulty)
+        )
+    );
+
+    const candidates = remaining.filter(q =>
+        Math.abs(q.level - difficulty) === closestDistance
+    );
+
+    // Balance the two chapters where possible.
+
+    const pressureCount = selectedQuestions.filter(q =>
+        q.topic === "Pressure and Weather"
+    ).length;
+
+    const lightCount = selectedQuestions.filter(q =>
+        q.topic === "Light – Mirrors and Lenses"
+    ).length;
+
+    let preferredTopic;
+
+    if(pressureCount < lightCount) {
+        preferredTopic = "Pressure and Weather";
+    } else if(lightCount < pressureCount) {
+        preferredTopic = "Light – Mirrors and Lenses";
+    }
+
+    let balancedCandidates = candidates;
+
+    if(preferredTopic &&
+       candidates.some(q => q.topic === preferredTopic)) {
+
+        balancedCandidates = candidates.filter(q =>
+            q.topic === preferredTopic
+        );
+
+    }
+
+    const randomIndex = Math.floor(
+        Math.random() * balancedCandidates.length
+    );
+
+    return balancedCandidates[randomIndex];
+
+}
+
+
+// ======================================
+// START TEST
+// ======================================
+
+function startTest() {
+
+    document.getElementById("startScreen")
+        .classList.add("hidden");
+
+    document.getElementById("testScreen")
+        .classList.remove("hidden");
+
+    difficulty = 2;
+
+    currentQuestion = 0;
+    score = 0;
+
+    correctAnswers = 0;
+    wrongAnswers = 0;
+
+    selectedQuestions = [];
+    wrongQuestions = [];
+
+    topicStats = {
+        "Pressure and Weather": {
+            correct: 0,
+            wrong: 0
+        },
+
+        "Light – Mirrors and Lenses": {
+            correct: 0,
+            wrong: 0
+        }
+    };
+
+    showQuestion();
+
+}
+
+
+// ======================================
+// DISPLAY QUESTION
+// ======================================
+
+function showQuestion() {
+
+    answered = false;
+
+    const q = selectNextQuestion();
+
+    if(!q) {
+        finishTest();
+        return;
+    }
+
+    selectedQuestions.push(q);
+
+    document.getElementById("questionNumber").innerText =
+        "Question " + (currentQuestion + 1) + " / 20";
+
+    document.getElementById("scoreDisplay").innerText =
+        "Score: " + score;
+
+    document.getElementById("progressFill").style.width =
+        (currentQuestion / 20 * 100) + "%";
+
+    document.getElementById("topicLabel").innerText =
+        q.topic;
+
+    const levelLabel =
+        document.getElementById("levelLabel");
+
+    levelLabel.innerText = getLevelName(q.level);
+
+    levelLabel.className =
+        "level " + getLevelClass(q.level);
+
+    document.getElementById("questionText").innerText =
+        q.q;
+
+    const optionsDiv =
+        document.getElementById("options");
+
+    optionsDiv.innerHTML = "";
+
+    document.getElementById("feedback").className =
+        "feedback";
+
+    document.getElementById("feedback").innerHTML = "";
+
+    document.getElementById("nextBtn")
+        .classList.add("hidden");
+
+    // Randomize answer positions.
+
+    let shuffledOptions = q.options.map((option, index) => ({
+        text: option,
+        originalIndex: index
+    }));
+
+    shuffledOptions.sort(() => Math.random() - 0.5);
+
+    shuffledOptions.forEach(option => {
+
+        const button = document.createElement("button");
+
+        button.className = "option";
+
+        button.innerText = option.text;
+
+        button.onclick = () => checkAnswer(
+            option.originalIndex,
+            button
+        );
+
+        optionsDiv.appendChild(button);
+
     });
-    options.append(button);
-  });
+
 }
-function showResults(){
-  const score=TOPICS.reduce((sum,topic)=>sum+stats[topic].right,0);
-  const weak=TOPICS.filter(topic=>stats[topic].asked>0&&stats[topic].right/stats[topic].asked<.7);
-  panel.innerHTML="";
-  const results=document.createElement("div");results.className="smart-results";
-  const heading=document.createElement("h2");heading.textContent="Test complete!";
-  const scoreText=document.createElement("div");scoreText.className="smart-score";scoreText.textContent=score+" / "+TOTAL;
-  const intro=document.createElement("p");intro.textContent="Here's how you did across the three topics.";
-  const list=document.createElement("div");list.className="smart-result-list";
-  TOPICS.forEach(topic=>{
-    const row=document.createElement("div");row.className="smart-result-row";
-    const name=document.createElement("span");name.textContent=topic;
-    const result=document.createElement("span");result.textContent=stats[topic].right+" / "+stats[topic].asked+" correct";
-    row.append(name,result);list.append(row);
-  });
-  const revise=document.createElement("div");revise.className="smart-revise";
-  const label=document.createElement("strong");label.textContent=weak.length?"Topics to revise: ":"Revision check: ";
-  revise.append(label,document.createTextNode(weak.length?weak.join(", "):"No weak topics flagged this time. Keep practising!"));
-  const actions=document.createElement("div");actions.className="smart-actions";
-  const again=document.createElement("button");again.type="button";again.className="smart-action";again.textContent="Take the test again ↻";again.addEventListener("click",resetTest);
-  const back=document.createElement("a");back.className="smart-action secondary";back.href="tests-home.html";back.textContent="Back to Practice Tests";
-  actions.append(again,back);
-  results.append(heading,scoreText,intro,list,revise,actions);panel.append(results);
+
+
+// ======================================
+// CHECK ANSWER
+// ======================================
+
+function checkAnswer(choice, clickedButton) {
+
+    if(answered) return;
+
+    answered = true;
+
+    const q = selectedQuestions[currentQuestion];
+
+    const buttons =
+        document.querySelectorAll(".option");
+
+    buttons.forEach(button => {
+        button.disabled = true;
+    });
+
+    const feedback =
+        document.getElementById("feedback");
+
+    if(choice === q.answer) {
+
+        // CORRECT ANSWER
+
+        score++;
+        correctAnswers++;
+
+        topicStats[q.topic].correct++;
+
+        // Increase difficulty.
+
+        difficulty = Math.min(3, difficulty + 1);
+
+        clickedButton.classList.add("correct");
+
+        feedback.className = "feedback good";
+
+        feedback.innerHTML =
+            "✓ <b>Correct!</b> Great job!<br>" +
+            q.explanation +
+            "<br><br>📈 Your next question will be " +
+            getLevelName(difficulty) + " (or the nearest available level).";
+
+    } else {
+
+        // WRONG ANSWER
+
+        wrongAnswers++;
+
+        topicStats[q.topic].wrong++;
+
+        // Decrease difficulty.
+
+        difficulty = Math.max(1, difficulty - 1);
+
+        clickedButton.classList.add("wrong");
+
+        wrongQuestions.push({
+            question: q.q,
+            correctAnswer: q.options[q.answer],
+            topic: q.topic
+        });
+
+        buttons.forEach(button => {
+
+            if(button.innerText === q.options[q.answer]) {
+                button.classList.add("correct");
+            }
+
+        });
+
+        feedback.className = "feedback bad";
+
+        feedback.innerHTML =
+            "✗ <b>Not quite!</b><br>" +
+            "Correct answer: <b>" +
+            q.options[q.answer] +
+            "</b><br>" +
+            q.explanation +
+            "<br><br>📉 Your next question will be " +
+            getLevelName(difficulty) + " (or the nearest available level).";
+
+    }
+
+    document.getElementById("scoreDisplay").innerText =
+        "Score: " + score;
+
+    document.getElementById("nextBtn")
+        .classList.remove("hidden");
+
+    if(currentQuestion === 19) {
+
+        document.getElementById("nextBtn").innerText =
+            "See Final Results →";
+
+    }
+
 }
-resetTest();
+
+
+// ======================================
+// NEXT QUESTION
+// ======================================
+
+function nextQuestion() {
+
+    currentQuestion++;
+
+    if(currentQuestion >= 20) {
+
+        finishTest();
+
+    } else {
+
+        showQuestion();
+
+    }
+
+}
+
+
+// ======================================
+// FINAL RESULTS
+// ======================================
+
+function finishTest() {
+
+    document.getElementById("testScreen")
+        .classList.add("hidden");
+
+    document.getElementById("resultScreen")
+        .classList.remove("hidden");
+
+    document.getElementById("progressFill").style.width =
+        "100%";
+
+    document.getElementById("finalScore").innerText =
+        score + "/20";
+
+    document.getElementById("correctCount").innerText =
+        correctAnswers;
+
+    document.getElementById("wrongCount").innerText =
+        wrongAnswers;
+
+    document.getElementById("accuracy").innerText =
+        Math.round((score / 20) * 100) + "%";
+
+    let message;
+
+    if(score >= 18) {
+
+        message = "🏆 Excellent! You've mastered these topics!";
+
+    } else if(score >= 15) {
+
+        message = "🔥 Great work! Just a little more revision needed.";
+
+    } else if(score >= 10) {
+
+        message = "👍 Good effort! Keep practising to improve.";
+
+    } else {
+
+        message = "📚 Don't give up! Revise the chapters and try again.";
+
+    }
+
+    document.getElementById("resultMessage").innerText =
+        message;
+
+
+    // TOPIC PERFORMANCE
+
+    const topicResults =
+        document.getElementById("topicResults");
+
+    topicResults.innerHTML = "";
+
+    Object.entries(topicStats).forEach(([topic, stats]) => {
+
+        const total = stats.correct + stats.wrong;
+
+        const percentage = total === 0 ? 0 :
+            Math.round(stats.correct / total * 100);
+
+        let advice;
+
+        if(percentage >= 80) {
+            advice = "Strong understanding!";
+        } else if(percentage >= 50) {
+            advice = "Needs a little more revision.";
+        } else {
+            advice = "Focus more on this chapter.";
+        }
+
+        const div = document.createElement("div");
+
+        div.className = "review-item";
+
+        const heading = document.createElement("b");
+        heading.style.color = "#8cc6ff";
+        heading.innerText = topic;
+
+        const details = document.createElement("p");
+        details.innerText =
+            stats.correct + "/" + total +
+            " correct (" + percentage + "%)";
+
+        const suggestion = document.createElement("p");
+        suggestion.className = "muted";
+        suggestion.innerText = advice;
+
+        div.appendChild(heading);
+        div.appendChild(details);
+        div.appendChild(suggestion);
+
+        topicResults.appendChild(div);
+
+    });
+
+
+    // WRONG ANSWER REVIEW
+
+    const reviewList =
+        document.getElementById("reviewList");
+
+    reviewList.innerHTML = "";
+
+    if(wrongQuestions.length === 0) {
+
+        reviewList.innerHTML =
+            '<div class="review-item">🎉 Perfect score! No incorrect answers.</div>';
+
+    } else {
+
+        wrongQuestions.forEach((item, index) => {
+
+            const div = document.createElement("div");
+
+            div.className = "review-item";
+
+            const heading = document.createElement("b");
+
+            heading.innerText =
+                (index + 1) + ". " + item.question;
+
+            const answer = document.createElement("p");
+
+            answer.innerText =
+                "Correct answer: " + item.correctAnswer;
+
+            const topic = document.createElement("p");
+
+            topic.className = "muted";
+
+            topic.innerText = item.topic;
+
+            div.appendChild(heading);
+            div.appendChild(answer);
+            div.appendChild(topic);
+
+            reviewList.appendChild(div);
+
+        });
+
+    }
+
+}
+
 </script>
-<script src="site.js"></script>
+
 </body>
 </html>
