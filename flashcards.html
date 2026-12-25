@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>Flashcards | Helping Backbenchers</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.flash-wrap{width:min(94%,900px);margin:34px auto 55px;padding:clamp(20px,4vw,38px);background:linear-gradient(145deg,rgba(16,39,66,.98),rgba(10,28,49,.98));border:1px solid #1e3b5d;border-radius:24px;box-shadow:0 18px 55px #0004}
+.flash-head{text-align:center;margin-bottom:25px}.flash-kicker{color:#65d5e8;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase}.flash-head h1{font-size:clamp(28px,5vw,40px);margin:7px 0}.flash-head p{color:#9bb0ca;margin:0}
+.deck-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:25px 0}
+.deck-choice{border:1px solid #285078;background:linear-gradient(145deg,#102b49,#0b1e34);border-radius:17px;padding:20px;text-align:left;color:#e8f1ff;cursor:pointer;transition:.2s}
+.deck-choice:hover,.deck-choice:focus-visible{border-color:#65a8ff;transform:translateY(-2px);outline:none}.deck-emoji{font-size:28px}.deck-choice h2{font-size:19px;margin:8px 0 3px}.deck-choice p{font-size:13px;color:#9bb0ca;margin:0}.deck-count{display:inline-block;margin-top:13px;color:#65d5e8;font-size:12px;font-weight:700}
+.study-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:13px}.text-btn{border:1px solid #31577c;background:#102b49;color:#cfe4ff;border-radius:10px;padding:9px 13px;font:600 13px 'DM Sans',sans-serif;cursor:pointer}.text-btn:hover{background:#173b60}.study-meta{color:#9bb0ca;font-size:13px;font-weight:600}
+.progress-track{height:7px;border-radius:99px;background:#18324e;overflow:hidden;margin:12px 0 22px}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#65a8ff,#65d5e8);border-radius:99px;transition:width .25s}
+.flash-card{min-height:310px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(24px,6vw,52px);border:1px solid #31577c;border-radius:22px;background:radial-gradient(circle at 50% 0%,#1b4166,#102944 65%,#0d2038);cursor:pointer;user-select:none;position:relative;transition:transform .2s,border-color .2s;outline:none}
+.flash-card:focus-visible{box-shadow:0 0 0 3px #65a8ff66}.flash-card.flipped{background:radial-gradient(circle at 50% 0%,#164b59,#102e43 68%,#0d2038);border-color:#347b83}
+.card-label{color:#65d5e8;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:17px}.card-text{font:600 clamp(22px,4vw,31px)/1.35 'Space Grotesk',sans-serif;color:#f0f6ff;max-width:650px}.card-hint{color:#9bb0ca;font-size:12px;margin-top:26px}
+.card-actions{display:flex;gap:11px;justify-content:center;flex-wrap:wrap;margin-top:18px}.action-btn{border:1px solid #31577c;background:#102b49;color:#e8f1ff;border-radius:12px;padding:12px 18px;font:700 14px 'DM Sans',sans-serif;cursor:pointer;min-width:125px}.action-btn.primary{background:#24558a;border-color:#3976b2}.action-btn.good{background:#123b36;border-color:#287a68}.action-btn:hover{filter:brightness(1.18);transform:translateY(-1px)}.action-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.rating-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}.rating-row .action-btn{width:100%;padding:14px 10px}.rating-row small{display:block;font-weight:400;opacity:.8;margin-top:3px}
+.study-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}.study-footer span{color:#9bb0ca;font-size:12px}.finish-box{text-align:center;padding:34px 15px}.finish-box .finish-icon{font-size:48px}.finish-box h2{font-size:27px;margin:10px 0}.finish-box p{color:#b7cbe1}.finish-stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:22px 0}.stat{min-width:125px;padding:15px;border:1px solid #285078;background:#0b2037;border-radius:14px}.stat strong{display:block;color:#65d5e8;font:700 26px 'Space Grotesk'}.stat span{color:#9bb0ca;font-size:12px}
+@media(max-width:600px){.flash-wrap{margin:64px auto 25px;width:94%;padding:18px}.deck-grid{grid-template-columns:1fr}.flash-card{min-height:290px}.study-footer{flex-wrap:wrap}.rating-row{gap:8px}.action-btn{min-width:0;flex:1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="flash-wrap">
+  <header class="flash-head">
+    <div class="flash-kicker">Quick revision • Active recall</div>
+    <h1>🗂️ Flashcards</h1>
+    <p>Think of the answer first. Tap the card to reveal it.</p>
+  </header>
+  <section id="app" aria-live="polite">
+    <div class="deck-grid" id="decks"></div>
+  </section>
+  <p style="text-align:center;color:#7792af;font-size:11px;margin:24px 0 0">Made for quick revision • Helping Backbenchers</p>
+</main>
+<script>
+const decks = {
+  "Photosynthesis": {
+    icon:"🌿", description:"How plants make their own food.", cards:[
+      ["What is photosynthesis?","The process by which green plants make food using light energy."],
+      ["Which gas do plants take in?","Carbon dioxide (CO₂)."],
+      ["Which gas is released?","Oxygen (O₂)."],
+      ["Where does photosynthesis happen?","In chloroplasts, which contain the green pigment chlorophyll."],
+      ["What is the role of chlorophyll?","It absorbs light energy from the Sun."],
+      ["What are the raw materials for photosynthesis?","Carbon dioxide and water."],
+      ["What food is made during photosynthesis?","Glucose, a type of sugar."],
+      ["What are stomata?","Tiny pores on leaves that allow gases to enter and leave."],
+      ["How do roots help photosynthesis?","They absorb water from the soil and send it to the leaves."],
+      ["Write the word equation for photosynthesis.","Carbon dioxide + water → glucose + oxygen (using light and chlorophyll)."]
+    ]
+  },
+  "Motion": {
+    icon:"🚗", description:"Speed, distance, displacement and acceleration.", cards:[
+      ["What is motion?","A change in an object's position over time."],
+      ["What is the SI unit of speed?","Metre per second (m/s)."],
+      ["How do you calculate speed?","Speed = distance ÷ time."],
+      ["A runner covers 100 m in 20 s. What is the speed?","100 ÷ 20 = 5 m/s."],
+      ["What is the difference between distance and displacement?","Distance is the total path travelled; displacement is the straight-line change in position with direction."],
+      ["What is a scalar quantity?","A quantity with size (magnitude) only, such as speed or distance."],
+      ["What is a vector quantity?","A quantity with both size and direction, such as velocity or displacement."],
+      ["What is velocity?","Speed in a particular direction."],
+      ["What is acceleration?","The rate at which velocity changes with time."],
+      ["What is the SI unit of acceleration?","Metre per second squared (m/s²)."]
+    ]
+  }
+};
+const app=document.getElementById("app");
+let deckName="",index=0,known=new Set(),review=new Set(),flipped=false,order=[];
+const $=(tag,cls,text,parent)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;(parent||app).append(e);return e};
+function home(){
+ deckName="";app.innerHTML='<div class="deck-grid" id="decks"></div>';
+ const grid=document.getElementById("decks");
+ Object.entries(decks).forEach(([name,d])=>{
+  const b=$("button","deck-choice",undefined,grid);b.type="button";
+  $("div","deck-emoji",d.icon,b);$("h2","",name,b);$("p","",d.description,b);
+  $("span","deck-count",d.cards.length+" cards • Start revising →",b);
+  b.addEventListener("click",()=>start(name));
+ });
+}
+function start(name,shuffle=false){
+ deckName=name;index=0;known=new Set();review=new Set();
+ order=decks[name].cards.map((_,n)=>n);
+ if(shuffle)order.sort(()=>Math.random()-.5);
+ render();
+}
+function render(){
+ const d=decks[deckName],total=order.length;
+ if(index>=total){finish();return}
+ const [q,a]=d.cards[order[index]];flipped=false;
+ app.innerHTML="";
+ const top=$("div","study-top");
+ const back=$("button","text-btn","← Chapters",top);back.type="button";back.onclick=home;
+ const meta=$("span","study-meta",deckName+" · Card "+(index+1)+" of "+total,top);
+ const shuffle=$("button","text-btn","⇄ Shuffle",top);shuffle.type="button";shuffle.onclick=()=>start(deckName,true);
+ const track=$("div","progress-track");const fill=$("div","progress-fill");fill.style.width=(index/total*100)+"%";track.append(fill);
+ const card=$("div","flash-card");card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-label","Flashcard. Tap or press Enter to reveal the answer.");
+ $("div","card-label","Question",card);$("div","card-text",q,card);$("div","card-hint","TAP TO REVEAL ANSWER ↻",card);
+ const reveal=()=>{if(flipped)return;flipped=true;card.classList.add("flipped");card.innerHTML="";$("div","card-label","Answer",card);$("div","card-text",a,card);$("div","card-hint","Now rate how well you knew it",card);};
+ card.addEventListener("click",reveal);card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();reveal()}});
+ const controls=$("div","card-actions");
+ const prev=$("button","action-btn","← Previous",controls);prev.type="button";prev.disabled=index===0;prev.onclick=()=>{index--;render()};
+ const show=$("button","action-btn primary","Reveal answer",controls);show.type="button";show.onclick=reveal;
+ const next=$("button","action-btn","Next →",controls);next.type="button";next.onclick=()=>{if(index<total-1){index++;render()}else finish()};
+ const ratings=$("div","rating-row");ratings.style.display="none";
+ const again=$("button","action-btn","↻ Review again",ratings);again.type="button";again.classList.add("wrong");$("small","","Add to your review pile",again);
+ const got=$("button","action-btn good","✓ Got it",ratings);got.type="button";$("small","","I knew this one",got);
+ again.onclick=()=>rate(false);got.onclick=()=>rate(true);
+ function rate(isKnown){if(!flipped)return;if(isKnown){known.add(order[index]);review.delete(order[index])}else{review.add(order[index]);known.delete(order[index])}index++;render()}
+ const oldReveal=show.onclick;show.onclick=()=>{reveal();ratings.style.display="grid"};
+ card.addEventListener("click",()=>{if(flipped)ratings.style.display="grid"});
+ show.onclick=()=>{reveal();ratings.style.display="grid"};
+ const foot=$("div","study-footer");$("span","","✓ "+known.size+" known · ↻ "+review.size+" to review",foot);
+ const hint=$("span","","Tip: use ← and → keys",foot);
+ document.onkeydown=e=>{if(e.key==="ArrowLeft"&&index>0){index--;render()}if(e.key==="ArrowRight"&&flipped){index++;render()}};
+}
+function finish(){
+ document.onkeydown=null;app.innerHTML="";
+ const box=$("div","finish-box");$("div","finish-icon","🎉",box);$("h2","", "Deck complete!",box);
+ $("p","", "Nice work. Here's how your revision went:",box);
+ const stats=$("div","finish-stats",undefined,box);
+ const s1=$("div","stat",undefined,stats);$("strong","",known.size,s1);$("span","","Cards you knew",s1);
+ const s2=$("div","stat",undefined,stats);$("strong","",review.size,s2);$("span","","Cards to review",s2);
+ const again=$("button","action-btn primary","Review missed cards",box);again.type="button";again.disabled=review.size===0;again.onclick=()=>{order=Array.from(review);index=0;review=new Set();known=new Set();render()};
+ const restart=$("button","action-btn","Restart deck",box);restart.type="button";restart.style.margin="8px";restart.onclick=()=>start(deckName);
+ const chapters=$("button","text-btn","Choose another chapter",box);chapters.type="button";chapters.style.margin="8px";chapters.onclick=home;
+}
+home();
+</script>
+<script src="site.js"></script>
+</body>
+</html>
