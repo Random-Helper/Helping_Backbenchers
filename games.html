@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Games | Helping Backbenchers</title>
+<link rel="stylesheet" href="styles.css">
+
+<style>
+.games-container {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.games-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.games-heading h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+}
+
+.game-card {
+    background: #172b4d;
+    border: 1px solid #29466e;
+    border-radius: 16px;
+    padding: 28px;
+    color: white;
+    transition: 0.2s;
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    border-color: #6ca8ff;
+}
+
+.game-icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.game-card h2 {
+    margin-bottom: 10px;
+}
+
+.game-card p {
+    color: #c4d2e5;
+    line-height: 1.5;
+    margin-bottom: 22px;
+}
+
+.game-button {
+    display: inline-block;
+    background: #3b82f6;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.game-button:hover {
+    background: #2563eb;
+}
+
+@media (max-width: 600px) {
+    .games-container {
+        margin-top: 65px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="games-container">
+
+    <div class="games-heading">
+        <h1>🎮 Games & Fun</h1>
+        <p>Take a break and enjoy some fun!</p>
+    </div>
+
+    <div class="games-grid">
+
+        <div class="game-card">
+            <div class="game-icon">🏃</div>
+            <h2>Backbench Runner</h2>
+            <p>Jump, dodge obstacles and see how far you can go!</p>
+            <a href="game.html" class="game-button">Play Now →</a>
+        </div>
+
+        <div class="game-card">
+            <div class="game-icon">🎲</div>
+            <h2>Random Picker</h2>
+            <p>Can't decide? Let the random picker choose for you!</p>
+            <a href="random-picker.html" class="game-button">Try Now →</a>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="site.js"></script>
+</body>
+</html>
