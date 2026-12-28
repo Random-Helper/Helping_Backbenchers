@@ -1,3 +1,4 @@
+
 (()=> {
   const nav = [
     ["index.html","⌂","Home"],
@@ -5,15 +6,13 @@
     ["term2.html","📗","Term 2"],
     ["tests-home.html","✎","Practice tests"],
     ["flashcards.html","▤","Flashcards"],
-    ["random-picker.html","🎲","Random Picker"],
-    ["game.html","🎮","Backbench Runner"],
+    ["games.html","🎮","Games"],
     ["reviews.html","☆","Reviews"],
     ["credits.html","ⓘ","Credits"]
   ];
 
   const current = location.pathname.split("/").pop() || "index.html";
 
-  // Build the shared sidebar. Styling lives in styles.css.
   const sidebar = document.createElement("aside");
   sidebar.className = "site-sidebar";
   sidebar.innerHTML =
