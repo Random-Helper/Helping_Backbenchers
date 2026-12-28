@@ -808,26 +808,23 @@ function getLevelClass(level) {
 
 function selectNextQuestion() {
 
-    const remaining = questions.filter(q =>
+    // Only choose questions at the current difficulty or above.
+    // This prevents the test from suddenly giving easier questions
+    // while the student's performance is still strong.
+    let candidates = questions.filter(q =>
+        q.level >= difficulty &&
         !selectedQuestions.includes(q)
     );
 
-    if(remaining.length === 0) return null;
+    // If all questions at this difficulty (or above) have been used,
+    // allow those questions to repeat instead of dropping the difficulty.
+    if(candidates.length === 0) {
+        candidates = questions.filter(q => q.level >= difficulty);
+    }
 
-    // Find the closest available difficulty.
-
-    const closestDistance = Math.min(
-        ...remaining.map(q =>
-            Math.abs(q.level - difficulty)
-        )
-    );
-
-    const candidates = remaining.filter(q =>
-        Math.abs(q.level - difficulty) === closestDistance
-    );
+    if(candidates.length === 0) return null;
 
     // Balance the two chapters where possible.
-
     const pressureCount = selectedQuestions.filter(q =>
         q.topic === "Pressure and Weather"
     ).length;
@@ -848,11 +845,9 @@ function selectNextQuestion() {
 
     if(preferredTopic &&
        candidates.some(q => q.topic === preferredTopic)) {
-
         balancedCandidates = candidates.filter(q =>
             q.topic === preferredTopic
         );
-
     }
 
     const randomIndex = Math.floor(
