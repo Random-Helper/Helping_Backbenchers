@@ -1,0 +1,220 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python Course | Coding Academy</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.course-hero{
+background:linear-gradient(120deg,#102e50,#15547a);
+border:1px solid #285b83;
+border-radius:20px;
+padding:30px;
+margin:25px 0;
+}
+.course-hero h1{font-size:38px;margin:8px 0}
+.progress-track{
+height:9px;
+background:#071426;
+border-radius:20px;
+overflow:hidden;
+margin:12px 0;
+}
+.progress-fill{
+height:100%;
+width:0%;
+background:#65d5e8;
+transition:.3s;
+}
+.lesson-list{display:grid;gap:12px}
+.lesson{
+display:flex;
+align-items:center;
+gap:14px;
+padding:17px;
+background:#102945;
+border:1px solid #1e3b5d;
+border-radius:14px;
+}
+.lesson-number{
+width:38px;height:38px;
+display:grid;place-items:center;
+background:#173e60;
+border-radius:10px;
+font-weight:bold;
+}
+.lesson-info{flex:1}
+.lesson-info h3{margin:0}
+.lesson-info p{margin:2px 0;font-size:13px;color:#9bb0ca}
+.lesson button{
+background:#24558a;
+color:white;
+border:0;
+padding:9px 13px;
+border-radius:9px;
+cursor:pointer;
+}
+.lesson button:disabled{background:#24604f}
+#lesson-content{
+display:none;
+margin-top:25px;
+padding:23px;
+background:#102945;
+border:1px solid #1e3b5d;
+border-radius:16px;
+}
+#lesson-content pre{
+white-space:pre-wrap;
+}
+@media(max-width:550px){
+.lesson{flex-wrap:wrap}
+.lesson button{width:100%}
+}
+</style>
+</head>
+<body>
+<main class="container">
+
+<a href="coding.html" class="back">← Coding Academy</a>
+
+<section class="course-hero">
+<div style="color:#65d5e8;font-weight:bold;font-size:12px">
+🐍 CODING ACADEMY
+</div>
+<h1>Python: Zero to Hero</h1>
+<p>Learn Python one small step at a time. No experience needed!</p>
+
+<strong id="progress-text">0 of 7 lessons completed</strong>
+<div class="progress-track">
+<div class="progress-fill" id="progress-fill"></div>
+</div>
+</section>
+
+<h2>📚 Your Lessons</h2>
+<div class="lesson-list" id="lesson-list"></div>
+
+<section id="lesson-content">
+<h2 id="lesson-title"></h2>
+<p id="lesson-description"></p>
+<pre id="lesson-code"></pre>
+<p id="lesson-explanation"></p>
+<button class="back" id="complete-button" onclick="completeLesson()">
+Mark as completed ✓
+</button>
+</section>
+
+</main>
+
+<script>
+const lessons = [
+{
+title:"Getting Started",
+description:"Learn your first Python command.",
+code:'print("Hello World!")',
+explanation:"print() tells Python to display something on the screen."
+},
+{
+title:"Variables",
+description:"Store information using variables.",
+code:'name = "Alex"\\nage = 15\\nprint(name)\\nprint(age)',
+explanation:"Variables are containers that store information. Here, name stores text and age stores a number."
+},
+{
+title:"User Input",
+description:"Let users enter their own information.",
+code:'name = input("Enter your name: ")\\nprint("Hello", name)',
+explanation:"input() asks the user to type something. The answer gets stored in the variable name."
+},
+{
+title:"If and Else",
+description:"Teach Python to make decisions.",
+code:'marks = 85\\n\\nif marks >= 90:\\n    print("Grade A")\\nelse:\\n    print("Keep learning!")',
+explanation:"if checks a condition. else runs when that condition is false."
+},
+{
+title:"Loops",
+description:"Repeat instructions automatically.",
+code:'for i in range(5):\\n    print("Hello!")',
+explanation:"A for loop repeats code. range(5) makes it repeat five times."
+},
+{
+title:"Functions",
+description:"Create reusable blocks of code.",
+code:'def greet():\\n    print("Hello!")\\n\\ngreet()',
+explanation:"A function stores instructions that you can run whenever you call its name."
+},
+{
+title:"Mini Project",
+description:"Put your knowledge together.",
+code:'name = input("Your name: ")\\nprint("Welcome to Python,", name)',
+explanation:"Congratulations! You've created a simple interactive Python program."
+}
+];
+
+let completed = JSON.parse(localStorage.getItem("pythonCompleted") || "[]");
+let currentLesson = 0;
+
+function updateProgress(){
+document.getElementById("progress-text").textContent =
+completed.length + " of 7 lessons completed";
+document.getElementById("progress-fill").style.width =
+(completed.length / 7 * 100) + "%";
+}
+
+function renderLessons(){
+const list = document.getElementById("lesson-list");
+list.innerHTML = "";
+
+lessons.forEach((lesson,index)=>{
+const done = completed.includes(index);
+const item = document.createElement("div");
+item.className = "lesson";
+
+item.innerHTML = `
+<div class="lesson-number">${done ? "✓" : index+1}</div>
+<div class="lesson-info">
+<h3>${lesson.title}</h3>
+<p>${lesson.description}</p>
+</div>
+<button onclick="openLesson(${index})">
+${done ? "Review" : "Learn →"}
+</button>
+`;
+
+list.appendChild(item);
+});
+updateProgress();
+}
+
+function openLesson(index){
+currentLesson = index;
+const lesson = lessons[index];
+
+document.getElementById("lesson-content").style.display = "block";
+document.getElementById("lesson-title").textContent = lesson.title;
+document.getElementById("lesson-description").textContent = lesson.description;
+document.getElementById("lesson-code").textContent = lesson.code;
+document.getElementById("lesson-explanation").textContent = lesson.explanation;
+
+const button = document.getElementById("complete-button");
+button.disabled = completed.includes(index);
+button.textContent = button.disabled ? "Completed ✓" : "Mark as completed ✓";
+
+document.getElementById("lesson-content").scrollIntoView({behavior:"smooth"});
+}
+
+function completeLesson(){
+if(!completed.includes(currentLesson)){
+completed.push(currentLesson);
+localStorage.setItem("pythonCompleted",JSON.stringify(completed));
+}
+renderLessons();
+openLesson(currentLesson);
+}
+
+renderLessons();
+</script>
+</body>
+</html>
