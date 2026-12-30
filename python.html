@@ -407,6 +407,7 @@ return Math.min(count + 1,lessons.length);
 
 function updateProgress(){
 const count = completed.length;
+
 document.getElementById("progress-text").textContent =
 count + " of " + lessons.length + " lessons completed";
 
@@ -449,9 +450,9 @@ body += `<h3>${section[0]}</h3><p>${section[1]}</p>`;
 
 body += `
 <h3>💻 Code Example</h3>
-<pre><code>${lesson.code}</code></pre>
+<pre><code id="lesson-code"></code></pre>
 <h3>📺 Expected Output</h3>
-<div class="output">${lesson.output}</div>
+<div class="output" id="lesson-output"></div>
 <div class="note">💡 ${lesson.note}</div>
 <h3>✍️ Practice Exercise</h3>
 <p>${lesson.exercise}</p>
@@ -459,6 +460,11 @@ body += `
 `;
 
 document.getElementById("lesson-body").innerHTML = body;
+
+// IMPORTANT: textContent prevents Python symbols from being treated as HTML.
+document.getElementById("lesson-code").textContent = lesson.code;
+document.getElementById("lesson-output").textContent = lesson.output;
+
 document.getElementById("question").textContent = lesson.question;
 
 const options = document.getElementById("options");
