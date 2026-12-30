@@ -6,74 +6,108 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Python Course | Coding Academy</title>
 <link rel="stylesheet" href="styles.css">
+
 <style>
 .course-hero{
 background:linear-gradient(120deg,#102e50,#15547a);
 border:1px solid #285b83;
 border-radius:20px;
-padding:30px;
-margin:25px 0;
+padding:25px;
+margin:22px 0;
 }
-.course-hero h1{font-size:38px;margin:8px 0}
+.course-hero h1{font-size:34px;margin:8px 0}
 .progress-track{
-height:9px;
-background:#071426;
-border-radius:20px;
-overflow:hidden;
-margin:12px 0;
+height:9px;background:#071426;
+border-radius:20px;overflow:hidden;margin:12px 0;
 }
 .progress-fill{
-height:100%;
-width:0%;
-background:#65d5e8;
-transition:.3s;
+height:100%;width:0%;
+background:#65d5e8;transition:.3s;
 }
-.lesson-list{display:grid;gap:12px}
-.lesson{
-display:flex;
-align-items:center;
-gap:14px;
-padding:17px;
-background:#102945;
-border:1px solid #1e3b5d;
-border-radius:14px;
-}
-.lesson-number{
-width:38px;height:38px;
-display:grid;place-items:center;
-background:#173e60;
-border-radius:10px;
-font-weight:bold;
-}
-.lesson-info{flex:1}
-.lesson-info h3{margin:0}
-.lesson-info p{margin:2px 0;font-size:13px;color:#9bb0ca}
-.lesson button{
-background:#24558a;
-color:white;
-border:0;
-padding:9px 13px;
-border-radius:9px;
-cursor:pointer;
-}
-.lesson button:disabled{background:#24604f}
-#lesson-content{
-display:none;
-margin-top:25px;
-padding:23px;
+.course-card{
 background:#102945;
 border:1px solid #1e3b5d;
 border-radius:16px;
+padding:22px;margin-top:18px;
 }
-#lesson-content pre{
+.lesson-top{
+display:flex;justify-content:space-between;
+align-items:center;gap:10px;flex-wrap:wrap;
+}
+.lesson-tag{
+font-size:12px;color:#65d5e8;font-weight:bold;
+}
+.lesson-card h2{margin:12px 0}
+.lesson-card h3{margin-top:25px;color:#80c5ff}
+.lesson-card p{line-height:1.7;color:#c5d5e8}
+.lesson-card pre{
+background:#071426;
+border:1px solid #1e3b5d;
+padding:16px;border-radius:12px;
+overflow-x:auto;color:#a9e6ff;
+line-height:1.6;
+}
+.output{
+background:#091c30;
+border-left:3px solid #65d5e8;
+padding:12px 15px;
+border-radius:7px;
+color:#b9d9f4;
 white-space:pre-wrap;
 }
+.note{
+background:#173653;
+border-radius:10px;
+padding:13px;margin:15px 0;
+color:#d4e8fa;
+line-height:1.6;
+}
+.exercise{
+background:#102e50;
+border:1px solid #285b83;
+border-radius:13px;
+padding:18px;margin-top:25px;
+}
+.check-option{
+display:block;width:100%;
+text-align:left;margin:9px 0;
+padding:12px;
+border-radius:9px;
+border:1px solid #285b83;
+background:#173653;color:white;
+cursor:pointer;font-size:14px;
+}
+.check-option:hover{background:#245078}
+.check-option:disabled{opacity:.8;cursor:default}
+.feedback{margin-top:12px;font-weight:bold}
+.course-buttons{
+display:flex;gap:10px;
+margin-top:22px;flex-wrap:wrap;
+}
+.course-buttons button{
+border:0;border-radius:9px;
+padding:12px 17px;
+background:#24558a;color:white;
+cursor:pointer;font-weight:bold;
+}
+.course-buttons button:disabled{
+opacity:.4;cursor:not-allowed;
+}
+.lesson-status{
+color:#9bb0ca;font-size:13px;
+}
+#lesson-content{display:none}
+#course-complete{
+display:none;text-align:center;
+padding:30px;
+}
 @media(max-width:550px){
-.lesson{flex-wrap:wrap}
-.lesson button{width:100%}
+.course-hero h1{font-size:28px}
+.course-card{padding:17px}
 }
 </style>
 </head>
+
 <body>
 <main class="container">
 
@@ -83,138 +117,439 @@ white-space:pre-wrap;
 <div style="color:#65d5e8;font-weight:bold;font-size:12px">
 🐍 CODING ACADEMY
 </div>
-<h1>Python: Zero to Hero</h1>
-<p>Learn Python one small step at a time. No experience needed!</p>
 
-<strong id="progress-text">0 of 7 lessons completed</strong>
+<h1>Python: Zero to Hero</h1>
+<p>Learn Python from scratch, one lesson at a time.</p>
+
+<strong id="progress-text">0 of 13 lessons completed</strong>
 <div class="progress-track">
 <div class="progress-fill" id="progress-fill"></div>
 </div>
+<p class="lesson-status" id="progress-message">
+Your coding journey starts here!
+</p>
 </section>
 
-<h2>📚 Your Lessons</h2>
-<div class="lesson-list" id="lesson-list"></div>
+<section class="course-card" id="lesson-content">
+<div class="lesson-top">
+<span class="lesson-tag" id="lesson-number"></span>
+<span class="lesson-status" id="lesson-status"></span>
+</div>
 
-<section id="lesson-content">
+<div class="lesson-card">
 <h2 id="lesson-title"></h2>
-<p id="lesson-description"></p>
-<pre id="lesson-code"></pre>
-<p id="lesson-explanation"></p>
-<button class="back" id="complete-button" onclick="completeLesson()">
-Mark as completed ✓
+<p id="lesson-intro"></p>
+
+<div id="lesson-body"></div>
+
+<div class="exercise">
+<h3 style="margin-top:0">🧠 Knowledge Check</h3>
+<p id="question"></p>
+<div id="options"></div>
+<div class="feedback" id="feedback"></div>
+</div>
+</div>
+
+<div class="course-buttons">
+<button id="previous-button" onclick="previousLesson()">
+← Previous
 </button>
+<button id="next-button" onclick="nextLesson()" disabled>
+Complete lesson to continue →
+</button>
+</div>
+</section>
+
+<section class="course-card" id="course-complete">
+<h1>🏆 Course completed!</h1>
+<p>You've finished Python: Zero to Hero.</p>
+<p>Now it's time to use what you've learned and build something of your own!</p>
 </section>
 
 </main>
 
 <script>
 const lessons = [
+
 {
-title:"Getting Started",
-description:"Learn your first Python command.",
-code:'print("Hello World!")',
-explanation:"print() tells Python to display something on the screen."
+title:"Getting Started with Python",
+intro:"Welcome to Python! Before writing complicated programs, let's understand what Python is and how it works.",
+sections:[
+["What is Python?","Python is a programming language. We use it to give instructions to computers. It is used in websites, apps, automation, games and even artificial intelligence."],
+["Your first command","The print() command tells Python to display something on the screen. It is one of the first commands every Python learner should know."]
+],
+code:'print("Hello World!")\nprint("I am learning Python")\nprint(10 + 5)',
+output:'Hello World!\nI am learning Python\n15',
+note:"Text must be placed inside quotation marks. Numbers can be written without quotation marks.",
+exercise:"Try writing a program that displays your name and your favourite game.",
+question:"Which command displays something on the screen?",
+options:["input()","print()","if()"],
+answer:1
 },
+
+{
+title:"Comments in Python",
+intro:"Comments help us explain what our code does. Python ignores comments when running a program.",
+sections:[
+["What is a comment?","A comment is a note written inside your code. It helps you and other programmers understand the program."],
+["How to write one","Use the # symbol. Everything after it on that line is treated as a comment."]
+],
+code:'# This is my first comment\nprint("Hello!")\n\n# Display a number\nprint(100)',
+output:'Hello!\n100',
+note:"Comments do not change what your program does. They are there to explain your code.",
+exercise:"Write a comment explaining a print() command, then display a message below it.",
+question:"Which symbol starts a Python comment?",
+options:["//","#","*"],
+answer:1
+},
+
 {
 title:"Variables",
-description:"Store information using variables.",
-code:'name = "Alex"\\nage = 15\\nprint(name)\\nprint(age)',
-explanation:"Variables are containers that store information. Here, name stores text and age stores a number."
+intro:"Imagine having boxes where you can store information. Variables work in a similar way.",
+sections:[
+["Understanding variables","A variable is a named place where Python stores information. You can use that information later in your program."],
+["Creating variables","Use an equals sign (=) to give a variable a value. You do not need to write the word variable."]
+],
+code:'name = "Alex"\nage = 15\ngame = "Minecraft"\n\nprint(name)\nprint(age)\nprint(game)',
+output:'Alex\n15\nMinecraft',
+note:"Remember: name = 'Alex' stores text. age = 15 stores a number.",
+exercise:"Create three variables: your name, favourite game and favourite sport. Display all three.",
+question:"What does this line do?\nage = 15",
+options:["Displays 15","Stores 15 in age","Asks the user for their age"],
+answer:1
 },
+
+{
+title:"Data Types",
+intro:"Python can store different kinds of information. These are called data types.",
+sections:[
+["Strings (str)","Strings are text. They must be placed inside quotation marks."],
+["Integers (int) and floats (float)","Integers are whole numbers, such as 15. Floats are decimal numbers, such as 5.5."],
+["Booleans (bool)","A Boolean can only be True or False. These are useful when checking conditions."]
+],
+code:'name = "Alex"\nage = 15\nheight = 5.7\nis_student = True\n\nprint(type(name))\nprint(type(age))\nprint(type(height))\nprint(type(is_student))',
+output:"<class 'str'>\n<class 'int'>\n<class 'float'>\n<class 'bool'>",
+note:"type() tells you what kind of data a variable contains.",
+exercise:"Create one string, one integer, one float and one Boolean variable.",
+question:"Which data type stores True or False?",
+options:["str","float","bool"],
+answer:2
+},
+
 {
 title:"User Input",
-description:"Let users enter their own information.",
-code:'name = input("Enter your name: ")\\nprint("Hello", name)',
-explanation:"input() asks the user to type something. The answer gets stored in the variable name."
+intro:"So far, we have given Python information ourselves. Now let's allow the user to enter information.",
+sections:[
+["The input() command","input() pauses the program and waits for someone to type something."],
+["Saving the answer","You can store the answer inside a variable and use it later."]
+],
+code:'name = input("Enter your name: ")\nprint("Hello", name)',
+output:'Enter your name: Alex\nHello Alex',
+note:"input() returns text, even if the user types a number. We'll learn how to convert it in the next lesson.",
+exercise:"Ask the user for their name and favourite game. Display both answers.",
+question:"What does input() do?",
+options:["Displays a message","Gets information from the user","Repeats code"],
+answer:1
 },
+
+{
+title:"Type Conversion",
+intro:"Remember how input() gives us text? What if we want to use the answer in a calculation? We need type conversion.",
+sections:[
+["Converting to an integer","int() converts suitable text or numbers into whole numbers."],
+["Converting to a float","float() converts suitable text or numbers into decimal numbers."],
+["Why is this useful?","Without conversion, Python may treat a number entered by the user as text instead of a number."]
+],
+code:'age = int(input("Enter your age: "))\nnext_year = age + 1\n\nprint("Next year you will be", next_year)',
+output:'Enter your age: 15\nNext year you will be 16',
+note:"You cannot convert every piece of text into a number. For example, int('hello') causes an error.",
+exercise:"Ask the user for two numbers, convert them to integers and display their sum.",
+question:"Which command converts suitable text into a whole number?",
+options:["str()","int()","print()"],
+answer:1
+},
+
+{
+title:"Maths and Operators",
+intro:"Python can work like a calculator. Let's learn the main mathematical operators.",
+sections:[
+["Basic operators","Addition (+), subtraction (-), multiplication (*) and division (/)."],
+["More operators","// gives whole-number division, % gives the remainder, and ** means power."]
+],
+code:'print(10 + 5)\nprint(10 - 5)\nprint(10 * 5)\nprint(10 / 5)\nprint(10 % 3)\nprint(2 ** 3)',
+output:'15\n5\n50\n2.0\n1\n8',
+note:"10 % 3 gives 1 because 3 goes into 10 three times, with 1 left over.",
+exercise:"Ask the user for two numbers and display their addition and multiplication.",
+question:"What does the % operator give?",
+options:["The remainder","The power","The decimal part"],
+answer:0
+},
+
+{
+title:"Comparison Operators",
+intro:"Sometimes we need Python to compare two values. Comparison operators help us do that.",
+sections:[
+["Comparing values","== checks if two values are equal. != checks if they are different."],
+["Greater and smaller","Use > for greater than, < for less than, >= for greater than or equal to, and <= for less than or equal to."],
+["The result","A comparison produces either True or False."]
+],
+code:'print(10 > 5)\nprint(10 < 5)\nprint(10 == 10)\nprint(10 != 10)\nprint(10 >= 10)',
+output:'True\nFalse\nTrue\nFalse\nTrue',
+note:"Do not confuse = and ==. A single = assigns a value. A double == compares values.",
+exercise:"Compare two numbers using == and >. Display both results.",
+question:"Which operator checks whether two values are equal?",
+options:["=","==",">"],
+answer:1
+},
+
 {
 title:"If and Else",
-description:"Teach Python to make decisions.",
-code:'marks = 85\\n\\nif marks >= 90:\\n    print("Grade A")\\nelse:\\n    print("Keep learning!")',
-explanation:"if checks a condition. else runs when that condition is false."
+intro:"Now we're getting into decision-making! Python can run different instructions depending on whether a condition is true or false.",
+sections:[
+["The if statement","if checks a condition. If the condition is True, Python runs the indented code below it."],
+["The else statement","else runs when the if condition is False."],
+["The elif statement","elif means 'else if'. It lets us check another condition when the earlier one was false."]
+],
+code:'marks = 85\n\nif marks >= 90:\n    print("Grade A")\nelif marks >= 70:\n    print("Grade B")\nelse:\n    print("Keep learning!")',
+output:'Grade B',
+note:"Indentation matters! The spaces before print() tell Python which instructions belong inside a condition.",
+exercise:"Ask the user for their marks. Display 'Passed' if marks are 40 or higher, otherwise display 'Try again'.",
+question:"Which keyword checks another condition?",
+options:["elif","repeat","input"],
+answer:0
 },
+
 {
-title:"Loops",
-description:"Repeat instructions automatically.",
-code:'for i in range(5):\\n    print("Hello!")',
-explanation:"A for loop repeats code. range(5) makes it repeat five times."
+title:"For Loops",
+intro:"What if you want to repeat something many times? You could write the same command again and again, but loops make this much easier.",
+sections:[
+["What is a loop?","A loop repeats a block of code automatically."],
+["The for loop","A for loop is useful when you want to repeat something a known number of times."],
+["Understanding range()","range(5) produces five numbers: 0, 1, 2, 3 and 4."]
+],
+code:'for i in range(5):\n    print("Hello!")',
+output:'Hello!\nHello!\nHello!\nHello!\nHello!',
+note:"The loop starts at 0 by default. That is why range(5) repeats five times, not six.",
+exercise:"Use a for loop to display the numbers from 1 to 10.",
+question:"How many times does range(4) repeat a for loop?",
+options:["3 times","4 times","5 times"],
+answer:1
 },
+
+{
+title:"While Loops",
+intro:"Another way to repeat instructions is with a while loop. It keeps running while a condition remains True.",
+sections:[
+["How it works","Python checks the condition. If it is True, the code runs. Then Python checks the condition again."],
+["When to use it","A while loop is useful when you don't know exactly how many times something needs to repeat."]
+],
+code:'number = 1\n\nwhile number <= 5:\n    print(number)\n    number = number + 1',
+output:'1\n2\n3\n4\n5',
+note:"Make sure something eventually makes the condition False. Otherwise, you could create an infinite loop.",
+exercise:"Create a while loop that displays numbers from 1 to 5.",
+question:"When does a while loop stop?",
+options:["When its condition becomes False","After one repeat","When Python sees print()"],
+answer:0
+},
+
 {
 title:"Functions",
-description:"Create reusable blocks of code.",
-code:'def greet():\\n    print("Hello!")\\n\\ngreet()',
-explanation:"A function stores instructions that you can run whenever you call its name."
+intro:"Imagine writing the same instructions many times. Functions allow you to create a reusable block of code.",
+sections:[
+["Creating a function","Use def followed by the function name and parentheses."],
+["Calling a function","Writing a function does not automatically run it. You need to call its name."],
+["Parameters","You can give a function information through parameters, allowing it to work with different values."]
+],
+code:'def greet(name):\n    print("Hello", name)\n\ngreet("Alex")\ngreet("Sam")',
+output:'Hello Alex\nHello Sam',
+note:"The word name inside the function is a parameter. Alex and Sam are the values passed into it.",
+exercise:"Create a function called welcome() that displays a welcome message. Then call it.",
+question:"Which keyword is used to create a function?",
+options:["function","make","def"],
+answer:2
 },
+
 {
-title:"Mini Project",
-description:"Put your knowledge together.",
-code:'name = input("Your name: ")\\nprint("Welcome to Python,", name)',
-explanation:"Congratulations! You've created a simple interactive Python program."
+title:"Final Mini Project",
+intro:"You've made it! Now let's combine your knowledge to create a simple interactive program.",
+sections:[
+["Your challenge","Create a small program that asks the user for their name and age. Then tell them how old they will be next year."],
+["What you'll practise","You'll use input(), variables, int(), calculations and print()."],
+["Think like a programmer","Break a big task into smaller steps. Get the name, get the age, calculate the next age, and display the result."]
+],
+code:'name = input("Enter your name: ")\nage = int(input("Enter your age: "))\n\nnext_age = age + 1\n\nprint("Hello", name)\nprint("Next year you will be", next_age)',
+output:'Enter your name: Alex\nEnter your age: 15\nHello Alex\nNext year you will be 16',
+note:"Try writing this project yourself before looking at the example. Change it and add your own ideas!",
+exercise:"Build the program yourself. Try adding another question, such as asking for the user's favourite game.",
+question:"Which command lets the program receive the user's name?",
+options:["print()","input()","range()"],
+answer:1
 }
+
 ];
 
-let completed = JSON.parse(localStorage.getItem("pythonCompleted") || "[]");
+const STORAGE_KEY = "pythonCourseV2";
+let completed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
 let currentLesson = 0;
+let checkpointPassed = false;
+
+function saveProgress(){
+localStorage.setItem(STORAGE_KEY,JSON.stringify(completed));
+}
+
+function unlockedCount(){
+let count = 0;
+while(count < lessons.length && completed.includes(count)){
+count++;
+}
+return Math.min(count + 1,lessons.length);
+}
 
 function updateProgress(){
+const count = completed.length;
 document.getElementById("progress-text").textContent =
-completed.length + " of 7 lessons completed";
+count + " of " + lessons.length + " lessons completed";
+
 document.getElementById("progress-fill").style.width =
-(completed.length / 7 * 100) + "%";
+(count / lessons.length * 100) + "%";
+
+document.getElementById("progress-message").textContent =
+count === lessons.length
+? "You've completed the entire course!"
+: "Keep going! Your next lesson is waiting.";
 }
 
-function renderLessons(){
-const list = document.getElementById("lesson-list");
-list.innerHTML = "";
+function showLesson(index){
+const unlocked = unlockedCount();
 
-lessons.forEach((lesson,index)=>{
-const done = completed.includes(index);
-const item = document.createElement("div");
-item.className = "lesson";
+if(index >= unlocked || index < 0) return;
 
-item.innerHTML = `
-<div class="lesson-number">${done ? "✓" : index+1}</div>
-<div class="lesson-info">
-<h3>${lesson.title}</h3>
-<p>${lesson.description}</p>
-</div>
-<button onclick="openLesson(${index})">
-${done ? "Review" : "Learn →"}
-</button>
-`;
-
-list.appendChild(item);
-});
-updateProgress();
-}
-
-function openLesson(index){
 currentLesson = index;
+checkpointPassed = completed.includes(index);
+
 const lesson = lessons[index];
 
 document.getElementById("lesson-content").style.display = "block";
+document.getElementById("course-complete").style.display = "none";
+
+document.getElementById("lesson-number").textContent =
+"LESSON " + (index + 1) + " / " + lessons.length;
+
+document.getElementById("lesson-status").textContent =
+checkpointPassed ? "✓ Completed" : "In progress";
+
 document.getElementById("lesson-title").textContent = lesson.title;
-document.getElementById("lesson-description").textContent = lesson.description;
-document.getElementById("lesson-code").textContent = lesson.code;
-document.getElementById("lesson-explanation").textContent = lesson.explanation;
+document.getElementById("lesson-intro").textContent = lesson.intro;
 
-const button = document.getElementById("complete-button");
-button.disabled = completed.includes(index);
-button.textContent = button.disabled ? "Completed ✓" : "Mark as completed ✓";
+let body = "";
 
+lesson.sections.forEach(section=>{
+body += `<h3>${section[0]}</h3><p>${section[1]}</p>`;
+});
+
+body += `
+<h3>💻 Code Example</h3>
+<pre><code>${lesson.code}</code></pre>
+<h3>📺 Expected Output</h3>
+<div class="output">${lesson.output}</div>
+<div class="note">💡 ${lesson.note}</div>
+<h3>✍️ Practice Exercise</h3>
+<p>${lesson.exercise}</p>
+<p>Try writing the code yourself before moving on!</p>
+`;
+
+document.getElementById("lesson-body").innerHTML = body;
+document.getElementById("question").textContent = lesson.question;
+
+const options = document.getElementById("options");
+options.innerHTML = "";
+
+lesson.options.forEach((option,i)=>{
+const button = document.createElement("button");
+button.className = "check-option";
+button.textContent = String.fromCharCode(65+i) + ". " + option;
+button.disabled = checkpointPassed;
+button.onclick = ()=>checkAnswer(i);
+options.appendChild(button);
+});
+
+document.getElementById("feedback").textContent =
+checkpointPassed ? "✓ Checkpoint passed!" : "";
+
+document.getElementById("previous-button").disabled = index === 0;
+
+const next = document.getElementById("next-button");
+next.disabled = !checkpointPassed;
+
+next.textContent = index === lessons.length - 1
+? "Finish course 🏆"
+: "Next lesson →";
+
+updateProgress();
 document.getElementById("lesson-content").scrollIntoView({behavior:"smooth"});
 }
 
-function completeLesson(){
+function checkAnswer(selected){
+const lesson = lessons[currentLesson];
+const feedback = document.getElementById("feedback");
+
+if(selected === lesson.answer){
+checkpointPassed = true;
+
 if(!completed.includes(currentLesson)){
 completed.push(currentLesson);
-localStorage.setItem("pythonCompleted",JSON.stringify(completed));
-}
-renderLessons();
-openLesson(currentLesson);
+saveProgress();
 }
 
-renderLessons();
+feedback.style.color = "#65d5a8";
+feedback.textContent = "✓ Correct! Lesson completed. You can move on!";
+
+document.querySelectorAll(".check-option").forEach(button=>{
+button.disabled = true;
+});
+
+document.getElementById("lesson-status").textContent = "✓ Completed";
+document.getElementById("next-button").disabled = false;
+
+updateProgress();
+}else{
+feedback.style.color = "#ff9b9b";
+feedback.textContent = "Not quite! Give it another try.";
+}
+}
+
+function nextLesson(){
+if(!checkpointPassed) return;
+
+if(currentLesson === lessons.length - 1){
+document.getElementById("lesson-content").style.display = "none";
+document.getElementById("course-complete").style.display = "block";
+document.getElementById("course-complete").scrollIntoView({behavior:"smooth"});
+return;
+}
+
+showLesson(currentLesson + 1);
+}
+
+function previousLesson(){
+if(currentLesson > 0){
+showLesson(currentLesson - 1);
+}
+}
+
+// Start at the first unfinished lesson.
+const firstUnfinished = lessons.findIndex((lesson,index)=>
+!completed.includes(index)
+);
+
+if(firstUnfinished === -1){
+document.getElementById("course-complete").style.display = "block";
+}else{
+showLesson(firstUnfinished);
+}
+
+updateProgress();
 </script>
 </body>
 </html>
+
