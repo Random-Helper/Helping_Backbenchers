@@ -105,6 +105,24 @@ padding:30px;
 .course-hero h1{font-size:28px}
 .course-card{padding:17px}
 }
+
+/* Python playground */
+.playground{background:#102945;border:1px solid #285b83;border-radius:16px;padding:22px;margin:22px 0}
+.playground-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.playground h2{margin:0 0 6px}
+.playground p{color:#c5d5e8;line-height:1.6}
+.editor-wrap{background:#071426;border:1px solid #285b83;border-radius:12px;overflow:hidden;margin-top:15px}
+.editor-label{padding:10px 14px;color:#9bb0ca;font-size:12px;border-bottom:1px solid #1e3b5d}
+#python-editor{display:block;width:100%;min-height:190px;resize:vertical;background:#071426;color:#b9e8ff;border:0;outline:none;padding:16px;font:14px/1.65 Consolas,Monaco,monospace;tab-size:4}
+.runner-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.runner-actions button{border:0;border-radius:9px;padding:11px 16px;background:#24558a;color:white;font-weight:bold;cursor:pointer}
+.runner-actions button.primary{background:#087e9b}
+.runner-actions button:disabled{opacity:.55;cursor:wait}
+.runner-output{background:#061321;border:1px solid #1e3b5d;border-radius:11px;padding:14px;min-height:80px;margin-top:14px;color:#b9d9f4;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 Consolas,Monaco,monospace}
+.runner-status{font-size:12px;color:#9bb0ca;margin-top:10px}
+.runner-tip{font-size:13px!important;color:#a9c5df!important;margin-bottom:0}
+@media(max-width:550px){.playground{padding:16px}#python-editor{font-size:13px}}
+
 </style>
 </head>
 
@@ -158,6 +176,31 @@ Your coding journey starts here!
 Complete lesson to continue →
 </button>
 </div>
+</section>
+
+
+<section class="playground" id="python-playground">
+  <div class="playground-head">
+    <div>
+      <div class="lesson-tag">⌨️ HANDS-ON PRACTICE</div>
+      <h2>Python Playground</h2>
+      <p style="margin:5px 0 0">Write Python code and run it right here in your browser.</p>
+    </div>
+  </div>
+  <div class="editor-wrap">
+    <div class="editor-label">main.py</div>
+    <textarea id="python-editor" spellcheck="false" aria-label="Python code editor">name = input("What's your name? ")
+print("Hello", name)
+print("Welcome to Python!")</textarea>
+  </div>
+  <div class="runner-actions">
+    <button class="primary" id="run-python" onclick="runPythonCode()">▶ Run code</button>
+    <button id="clear-python" onclick="clearPythonOutput()">Clear output</button>
+    <button id="reset-python" onclick="resetPythonCode()">Reset code</button>
+  </div>
+  <div class="runner-output" id="python-output" aria-live="polite">Your output will appear here...</div>
+  <div class="runner-status" id="python-runner-status">Python engine loads when you first press Run. An internet connection is required.</div>
+  <p class="runner-tip">💡 Tip: Use the input() command to ask questions. Your browser will show a prompt when your program needs an answer.</p>
 </section>
 
 <section class="course-card" id="course-complete">
@@ -555,7 +598,107 @@ showLesson(firstUnfinished);
 }
 
 updateProgress();
+
+// Browser-based Python runner powered by Pyodide.
+let pyodideInstance = null;
+let pyodideLoading = null;
+const pythonStarterCode = `name = input("What's your name? ")
+print("Hello", name)
+print("Welcome to Python!")`;
+
+async function getPyodide(){
+  if(pyodideInstance) return pyodideInstance;
+  if(pyodideLoading) return pyodideLoading;
+
+  const status = document.getElementById("python-runner-status");
+  status.textContent = "Loading Python... this may take a few seconds.";
+  pyodideLoading = (async()=>{
+    if(!window.loadPyodide){
+      await new Promise((resolve,reject)=>{
+        const script = document.createElement("script");
+        script.src = "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js";
+        script.onload = resolve;
+        script.onerror = ()=>reject(new Error("Could not load the Python engine. Check your internet connection and try again."));
+        document.head.appendChild(script);
+      });
+    }
+    pyodideInstance = await window.loadPyodide();
+    return pyodideInstance;
+  })();
+
+  try{
+    return await pyodideLoading;
+  }catch(error){
+    pyodideLoading = null;
+    throw error;
+  }
+}
+
+async function runPythonCode(){
+  const runButton = document.getElementById("run-python");
+  const editor = document.getElementById("python-editor");
+  const output = document.getElementById("python-output");
+  const status = document.getElementById("python-runner-status");
+  const code = editor.value;
+
+  if(!code.trim()){
+    output.textContent = "Write some Python code first!";
+    return;
+  }
+
+  runButton.disabled = true;
+  runButton.textContent = "Running...";
+  output.textContent = "";
+  status.textContent = "Starting Python...";
+
+  let printedOutput = "";
+  try{
+    const py = await getPyodide();
+    py.setStdout({batched:(text)=>{printedOutput += text + "\n";}});
+    py.setStderr({batched:(text)=>{printedOutput += text + "\n";}});
+    py.setStdin({stdin:()=>{
+      const answer = window.prompt("Your Python program is asking for input:");
+      if(answer === null) throw new Error("Input cancelled.");
+      return answer;
+    }});
+
+    await py.runPythonAsync(code);
+    output.textContent = printedOutput.trimEnd() || "Program finished. (No output)";
+    status.textContent = "✓ Finished running your code.";
+  }catch(error){
+    const message = error && error.message ? error.message : String(error);
+    output.textContent = (printedOutput ? printedOutput : "") + "Error: " + message;
+    status.textContent = "Something went wrong. Check your code and try again.";
+  }finally{
+    runButton.disabled = false;
+    runButton.textContent = "▶ Run code";
+  }
+}
+
+function clearPythonOutput(){
+  document.getElementById("python-output").textContent = "";
+  document.getElementById("python-runner-status").textContent = "Output cleared.";
+}
+
+function resetPythonCode(){
+  document.getElementById("python-editor").value = pythonStarterCode;
+  clearPythonOutput();
+}
+
+// Let Tab insert indentation in the editor instead of moving focus.
+document.addEventListener("DOMContentLoaded",()=>{
+  const editor = document.getElementById("python-editor");
+  if(!editor) return;
+  editor.addEventListener("keydown",(event)=>{
+    if(event.key === "Tab"){
+      event.preventDefault();
+      const start = editor.selectionStart;
+      const end = editor.selectionEnd;
+      editor.setRangeText("    ",start,end,"end");
+    }
+  });
+});
+
 </script>
 </body>
 </html>
-
